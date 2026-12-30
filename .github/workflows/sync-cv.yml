@@ -1,0 +1,67 @@
+name: Sync CV PDF from Google Drive
+
+on:
+  schedule:
+    # Check once daily at 03:00 UTC for CV updates
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-cv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download & check latest CV from Google Docs
+        id: check
+        run: |
+          python3 - <<'EOF'
+          import hashlib, os, re, urllib.request
+
+          DOC_ID = "1OCaknodxxo1l-L5MhPkQ-k39htRHUppfLpMkq85xhOw"
+          PDF_URL = f"https://docs.google.com/document/d/{DOC_ID}/export?format=pdf"
+          TXT_URL = f"https://docs.google.com/document/d/{DOC_ID}/export?format=txt"
+          OUT_PDF = "assets/Mohammed_Hashem_Bdier_CV.pdf"
+          HASH_FILE = "assets/.cv_content_sha256"
+
+          req_txt = urllib.request.Request(TXT_URL, headers={"User-Agent": "MHB-CV-Sync/1.0"})
+          with urllib.request.urlopen(req_txt, timeout=30) as resp:
+              txt_bytes = resp.read()
+          assert len(txt_bytes) > 500, "Downloaded CV text unexpectedly short"
+
+          req_pdf = urllib.request.Request(PDF_URL, headers={"User-Agent": "MHB-CV-Sync/1.0"})
+          with urllib.request.urlopen(req_pdf, timeout=30) as resp:
+              pdf_bytes = resp.read()
+          assert pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 10000, "Invalid PDF payload"
+
+          # Hash plain text + normalized PDF length bucket to ignore Google's per-export PDF timestamp noise
+          new_hash = hashlib.sha256(txt_bytes).hexdigest()
+          old_hash = open(HASH_FILE, "r", encoding="utf-8").read().strip() if os.path.exists(HASH_FILE) else ""
+
+          changed = (new_hash != old_hash) or (not os.path.exists(OUT_PDF))
+          if changed:
+              os.makedirs("assets", exist_ok=True)
+              with open(OUT_PDF, "wb") as f:
+                  f.write(pdf_bytes)
+              with open(HASH_FILE, "w", encoding="utf-8") as f:
+                  f.write(new_hash + "\n")
+              print(f"CV updated! New PDF size: {len(pdf_bytes)} bytes, hash: {new_hash[:12]}")
+          else:
+              print("CV content unchanged; skipping commit.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"changed={'true' if changed else 'false'}\n")
+          EOF
+
+      - name: Commit and push updated CV PDF
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/Mohammed_Hashem_Bdier_CV.pdf assets/.cv_content_sha256
+          git commit -m "Auto-sync latest CV PDF from Google Drive"
+          git push

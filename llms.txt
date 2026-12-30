@@ -7,7 +7,8 @@
 - GitHub: https://github.com/MohammedHashemBdier
 - LinkedIn: https://www.linkedin.com/in/mohammed-hashem-bdier/
 - Email: mohammed.hashem.bdier@gmail.com
-- CV (PDF): https://mohammedhashembdier.github.io/assets/Mohammed_Hashem_Bdier_CV.pdf
+- CV (Live PDF from Google Drive): https://docs.google.com/document/d/1OCaknodxxo1l-L5MhPkQ-k39htRHUppfLpMkq85xhOw/export?format=pdf
+- CV (Mirrored PDF): https://mohammedhashembdier.github.io/assets/Mohammed_Hashem_Bdier_CV.pdf
 
 ## Summary
 Software & AI Engineer specializing in Flutter cross-platform production apps (15,000+ active subscribers, 99.5%+ crash-free sessions), Applied AI & Arabic NLP, Classical & Deep Computer Vision, ROS 2 Autonomous Robotics, 3D Graphics (OpenGL 3.3 / Three.js), and Clean Architecture.
