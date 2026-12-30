@@ -50,6 +50,11 @@
       filterRobotics: 'Robotics',
       filterSystems: 'Desktop & Systems',
       inspectLabel: 'Case Study →',
+      spotlightBadge: '01 // FLAGSHIP CASE STUDY',
+      readCaseStudy: 'Read Case Study →',
+      githubShort: 'GitHub ↗',
+      openGithubAria: 'Open repository on GitHub',
+      proprietaryAria: 'Commercial proprietary production app',
       expEyebrow: '04 // CAREER TRACK',
       expTitle: 'Experience',
       eduEyebrow: '04B // ACADEMIC FOUNDATION',
@@ -109,6 +114,11 @@
       filterRobotics: 'روبوتية',
       filterSystems: 'أنظمة وسطح مكتب',
       inspectLabel: 'التفاصيل ←',
+      spotlightBadge: '01 // دراسة حالة رائدة',
+      readCaseStudy: 'اقرأ دراسة الحالة ←',
+      githubShort: 'GitHub ↗',
+      openGithubAria: 'عرض المستودع على GitHub',
+      proprietaryAria: 'تطبيق إنتاجي تجاري مغلق المصدر',
       expEyebrow: '04 // المسار المهني',
       expTitle: 'الخبرات العملية',
       eduEyebrow: '04B // التأسيس الأكاديمي',
@@ -135,9 +145,18 @@
     }
   };
 
+  const DOMAIN_ICONS = {
+    mobile: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M9 6h6M9 10h6M12 18h.01"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>',
+    systems: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12M12 12 3 7M12 12l9-5"/></svg>',
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+  };
+
   const PILLARS = [
     {
       code: '01 //',
+      icon: 'mobile',
       filter: 'flutter',
       title: {
         en: 'Production Mobile & Clean Architecture',
@@ -154,6 +173,7 @@
     },
     {
       code: '02 //',
+      icon: 'ai',
       filter: 'ai',
       title: {
         en: 'Applied AI, Arabic NLP & Computer Vision',
@@ -170,6 +190,7 @@
     },
     {
       code: '03 //',
+      icon: 'systems',
       filter: 'systems',
       title: {
         en: 'Robotics, 3D Graphics & Core Systems',
@@ -192,12 +213,25 @@
       id: 'arabic-medical-nlp',
       category: 'ai',
       catLabel: { en: 'Arabic NLP • PyTorch', ar: 'NLP طبي • PyTorch' },
+      metric: { en: '0.88527 F1', ar: '0.88527 F1' },
+      spotlightKpis: {
+        en: [
+          ['0.88527', 'Macro F1 LB'],
+          ['22 Models', '3 Families'],
+          ['72.6k', 'Arabic Q&As']
+        ],
+        ar: [
+          ['0.88527', 'Macro F1'],
+          ['+22 نموذجاً', '3 عائلات'],
+          ['72.6 ألف', 'سؤال طبي']
+        ]
+      },
       date: { en: 'Dec 2026', ar: 'ديسمبر 2026' },
       thumb: 'assets/thumbs/thumb_arabic_nlp.png',
       url: 'https://github.com/MohammedHashemBdier/arabic-medical-question-classification',
       title: {
         en: 'Arabic Medical Question Classification',
-        ar: 'تصنيف الأسئلة الطبية العربية (NLP Ensemble)'
+        ar: 'تصنيف الأسئلة الطبية العربية — NLP Ensemble'
       },
       summary: {
         en: '22-model 3-family Arabic Clinical NLP ensemble on 72,669 Altibbi Q&As (10 specialties), achieving 0.88527 Kaggle LB Macro F1 & 89.68% Val Accuracy with strict zero-leakage.',
@@ -221,6 +255,7 @@
       id: 'alfateh',
       category: 'flutter',
       catLabel: { en: 'Flutter • Enterprise', ar: 'Flutter • مؤسسي' },
+      metric: { en: '71/71 Tests', ar: '71/71 اختبار' },
       date: { en: 'Sep 2026 – Oct 2026', ar: 'سبتمبر 2026 – أكتوبر 2026' },
       thumb: 'assets/thumbs/thumb_alfateh.png',
       url: 'https://github.com/MohammedHashemBdier/Al_Fateh_Management',
@@ -247,6 +282,7 @@
       id: 'pressforge',
       category: 'systems',
       catLabel: { en: 'Python • Prepress', ar: 'Python • طباعة' },
+      metric: { en: '1M+ VDP', ar: '+1M قسيمة' },
       date: { en: 'Dec 2026 – Present', ar: 'ديسمبر 2026 – الآن' },
       thumb: 'assets/thumbs/thumb_pressforge.png',
       url: 'https://github.com/MohammedHashemBdier/BookletMaker',
@@ -273,6 +309,7 @@
       id: 'ar-solver',
       category: 'ai',
       catLabel: { en: 'Vision • AR', ar: 'رؤية • واقع معزز' },
+      metric: { en: '31–41 FPS', ar: '31–41 FPS' },
       date: { en: 'Nov 2026 – Dec 2026', ar: 'نوفمبر 2026 – ديسمبر 2026' },
       thumb: 'assets/thumbs/thumb_ar_wordsearch.png',
       url: 'https://github.com/MohammedHashemBdier/real-time-ar-word-search-solver',
@@ -302,6 +339,7 @@
       id: 'youbot',
       category: 'robotics',
       catLabel: { en: 'ROS 2 • Robotics', ar: 'ROS 2 • روبوتية' },
+      metric: { en: '±1.5mm IK', ar: '±1.5mm IK' },
       date: { en: 'Dec 2026', ar: 'ديسمبر 2026' },
       thumb: 'assets/thumbs/thumb_youbot.png',
       url: 'https://github.com/MohammedHashemBdier/robotics-youbot-ros2-project',
@@ -331,6 +369,7 @@
       id: 'hyper',
       category: 'flutter',
       catLabel: { en: 'Flutter • Production', ar: 'Flutter • إنتاجي' },
+      metric: { en: '15k+ Users', ar: '+15 ألف مستخدم' },
       date: { en: 'Nov 2024 – Sep 2025', ar: 'نوفمبر 2024 – سبتمبر 2025' },
       thumb: 'assets/thumbs/thumb_hyper.png',
       url: null,
@@ -357,6 +396,7 @@
       id: 'greenmind',
       category: 'ai',
       catLabel: { en: 'Deep AI • FastAPI', ar: 'تعلم عميق • FastAPI' },
+      metric: { en: '96.2% Acc', ar: 'دقة 96.2%' },
       date: { en: 'Jul 2026 – Sep 2026', ar: 'يوليو 2026 – سبتمبر 2026' },
       thumb: 'assets/thumbs/thumb_greenmind.png',
       url: 'https://github.com/MohammedHashemBdier/Green-Mind-AI-Service',
@@ -386,6 +426,7 @@
       id: 'mininn',
       category: 'ai',
       catLabel: { en: 'AI • Pure NumPy', ar: 'تعلم عميق • NumPy' },
+      metric: { en: '97.4% MNIST', ar: '97.4% MNIST' },
       date: { en: 'Aug 2026 – Sep 2026', ar: 'أغسطس 2026 – سبتمبر 2026' },
       thumb: 'assets/thumbs/thumb_bdier_nn.png',
       url: 'https://github.com/MohammedHashemBdier/bdier-mini-nn',
@@ -415,6 +456,7 @@
       id: 'bookly',
       category: 'flutter',
       catLabel: { en: 'Flutter • Clean Arch', ar: 'Flutter • معمارية' },
+      metric: { en: 'Hive Offline', ar: 'Hive أوفلاين' },
       date: { en: 'Nov 2024 – Dec 2024', ar: 'نوفمبر 2024 – ديسمبر 2024' },
       thumb: 'assets/thumbs/thumb_bookly.png',
       url: 'https://github.com/MohammedHashemBdier/Bookly-App-Clean-Architecture',
@@ -442,6 +484,7 @@
       id: 'kafaa',
       category: 'flutter',
       catLabel: { en: 'Flutter • 4-Platform', ar: 'Flutter • 4 أنظمة' },
+      metric: { en: '+65% KPI', ar: '+65% كفاءة' },
       date: { en: 'Jun 2024 – Aug 2024', ar: 'يونيو 2024 – أغسطس 2024' },
       thumb: 'assets/thumbs/thumb_kafaa.png',
       url: 'https://github.com/MohammedHashemBdier/Kafaa',
@@ -469,6 +512,7 @@
       id: 'sqlcompiler',
       category: 'systems',
       catLabel: { en: 'Java • Compiler', ar: 'Java • مترجمات' },
+      metric: { en: 'Java AST', ar: 'Java AST' },
       date: { en: '2026', ar: '2026' },
       thumb: 'assets/thumbs/thumb_sqlcompiler.png',
       url: 'https://github.com/MohammedHashemBdier/SQLCompiler',
@@ -496,6 +540,7 @@
       id: 'patterndoctor',
       category: 'ai',
       catLabel: { en: 'Expert AI • Rete', ar: 'ذكاء رمزي • Rete' },
+      metric: { en: 'Rete AI', ar: 'خوارزمية Rete' },
       date: { en: '2026', ar: '2026' },
       thumb: 'assets/thumbs/thumb_pattern_doctor.png',
       url: 'https://github.com/MohammedHashemBdier/Pattern-Doctor',
@@ -523,6 +568,7 @@
       id: 'pixellab',
       category: 'systems',
       catLabel: { en: 'C# .NET • Imaging', ar: 'C# .NET • صور' },
+      metric: { en: 'Convolution', ar: 'ترشيح مكاني' },
       date: { en: '2026', ar: '2026' },
       thumb: 'assets/thumbs/thumb_pixellab.png',
       url: 'https://github.com/MohammedHashemBdier/PixelLab',
@@ -550,6 +596,7 @@
       id: 'opengl',
       category: 'systems',
       catLabel: { en: 'C++ • OpenGL 3D', ar: 'C++ • رسوميات 3D' },
+      metric: { en: 'GLSL 3.3', ar: 'GLSL 3.3' },
       date: { en: '2026', ar: '2026' },
       thumb: 'assets/thumbs/thumb_opengl.png',
       url: 'https://github.com/MohammedHashemBdier/3D-OpenGL-Car-Showroom',
@@ -577,6 +624,7 @@
       id: 'scientific',
       category: 'systems',
       catLabel: { en: 'Three.js • WebGL', ar: 'Three.js • فيزياء' },
+      metric: { en: 'WebGL 60fps', ar: 'WebGL 60fps' },
       date: { en: '2024', ar: '2024' },
       thumb: 'assets/thumbs/thumb_scientific.png',
       url: 'https://github.com/MohammedHashemBdier/Scientific-Calculations',
@@ -604,6 +652,7 @@
       id: 'chroma',
       category: 'ai',
       catLabel: { en: 'Search AI • Pygame', ar: 'بحث ذكي • Pygame' },
+      metric: { en: 'A* / BFS', ar: 'A* / BFS' },
       date: { en: '2025', ar: '2025' },
       thumb: 'assets/thumbs/thumb_chroma.png',
       url: 'https://github.com/MohammedHashemBdier/The-Chroma-Escape',
@@ -635,24 +684,28 @@
         title: 'Application Software Developer (Flutter)',
         org: 'Hyper Technology · Full-time',
         date: 'Nov 2024 – Sep 2025',
+        badges: ['15,000+ Users', '99.5% Crash-Free', '-60% API Calls'],
         desc: 'Spearheaded iOS & Android Flutter development for Hyper Cash & Hyper Net (15,000+ users). Reduced cycle time by 40%, cut API roundtrips by 60% via Hive/SQLite offline caching, and maintained 99.5%+ crash-free sessions.'
       },
       {
         title: 'Mobile Application Developer (Flutter)',
         org: 'Freelance',
         date: 'Jan 2022 – Present',
+        badges: ['Clean Architecture', 'BLoC / Cubit', '60fps UI'],
         desc: 'Architecting cross-platform Flutter apps with Clean Architecture, BLoC/Cubit, REST/Firebase/Supabase integrations, and 60fps responsive UI.'
       },
       {
         title: 'Technical Support & Network Operations Specialist',
         org: 'Hypernet ISP',
         date: 'Sep 2022 – Sep 2025',
+        badges: ['Tier-2 Diagnostics', '90%+ FCR'],
         desc: 'Delivered Tier-2 diagnostics for corporate & consumer DSL gateways with 90%+ first-contact resolution and streamlined CRM incident escalation pipelines.'
       },
       {
         title: 'UI/UX & Product Designer',
         org: 'Freelance',
         date: '2018 – Present',
+        badges: ['25+ Design Systems', 'Figma & Lottie'],
         desc: 'Delivered 25+ end-to-end UI/UX design systems, Figma prototypes, and Lottie micro-animations, boosting dev handoff efficiency by 50%.'
       }
     ],
@@ -661,24 +714,28 @@
         title: 'مطوّر تطبيقات برمجية (Flutter)',
         org: 'هايبر تكنولوجي · دوام كامل',
         date: 'نوفمبر 2024 – سبتمبر 2025',
+        badges: ['+15 ألف مستخدم', '99.5% استقرار', '-60% طلبات API'],
         desc: 'قيادة تطوير تطبيقي Hyper Cash و Hyper Net (+15 ألف مستخدم) باستخدام Clean Architecture و BLoC/Cubit، مع تقليص زمن التطوير 40%، خفض طلبات الـ API بـ 60% عبر Hive/SQLite، والحفاظ على استقرار +99.5%.'
       },
       {
         title: 'مطوّر تطبيقات موبايل (Flutter)',
         org: 'عمل حر (Freelance)',
         date: 'يناير 2022 – الآن',
+        badges: ['Clean Architecture', 'BLoC / Cubit', 'أداء 60fps'],
         desc: 'هندسة وتطوير تطبيقات متعددة المنصات بـ Flutter و Clean Architecture وربطها بـ REST APIs و Firebase و Supabase بأداء 60fps.'
       },
       {
         title: 'أخصائي دعم تقني وعمليات الشبكات',
         org: 'مزود خدمة الإنترنت هايبر نت',
         date: 'سبتمبر 2022 – سبتمبر 2025',
+        badges: ['تشخيص Tier-2', '+90% حل فوري'],
         desc: 'تقديم تشخيص تقني متقدم (Tier-2) لبوابات الشركات والأفراد بنسبة حل من أول تواصل تتجاوز 90% وإدارة مسارات التصعيد عبر CRM.'
       },
       {
         title: 'مصمم منتجات وتجربة مستخدم (UI/UX)',
         org: 'عمل حر (Freelance)',
         date: '2018 – الآن',
+        badges: ['+25 نظام تصميم', 'Figma و Lottie'],
         desc: 'تصميم أكثر من 25 مشروع UI/UX متكامل وأنظمة تصميم على Figma وحركات Lottie، مما رفع كفاءة التسليم للمطورين بنسبة 50%.'
       }
     ]
@@ -690,18 +747,21 @@
         title: 'B.S. in Computer Science (WASC Accredited)',
         org: 'University of the People · California, USA',
         date: 'Graduated Jun 2026',
+        badges: ['WASC Accredited', '3.47 / 4.0 GPA', 'Full Scholarship'],
         desc: 'WASC (WSCUC) Regionally Accredited • GPA: 3.47 / 4.00 (126 Credits) • Full Academic Scholarship. Earned Undergraduate Certificates in Data Science (Oct 2026) and Network & Application Security (Feb 2026).'
       },
       {
         title: 'B.Eng. in Informatics Engineering (AI & NLP)',
         org: 'Damascus University · Faculty of ITE',
         date: '2021 – Present (Senior)',
+        badges: ['AI & NLP Dept.', 'Computer Vision', 'Robotics'],
         desc: 'Department of Artificial Intelligence & Natural Language Processing. Core & specialization coursework: Machine Learning, Neural Networks, Computer Vision, NLP, Robotics, Knowledge-Based Systems, Compilers, Linear Algebra & Numerical Analysis.'
       },
       {
         title: 'Academic Credentials & Honors',
         org: 'UoPeople & Harvard CS50 AI',
         date: '2021 – 2026',
+        badges: ['Data Science Cert', 'Network Security Cert'],
         desc: "Full 4-Year Academic Scholarship (UoPeople) • Undergraduate Certificates in Data Science & Network Security • CS50's Introduction to AI with Python (Harvard University, 100% score)."
       }
     ],
@@ -710,18 +770,21 @@
         title: 'بكالوريوس في علوم الحاسوب (معتمد من WASC)',
         org: 'University of the People · كاليفورنيا، أمريكا',
         date: 'تخرج يونيو 2026',
+        badges: ['اعتماد WASC', 'معدل 3.47 / 4.0', 'منحة كاملة'],
         desc: 'اعتماد إقليمي أمريكي WASC (WSCUC) • معدل تراكمي 3.47 / 4.00 (126 ساعة معتمدة) • منحة دراسية كاملة، مع شهادتين جامعيتين في علم البيانات وأمن الشبكات والتطبيقات.'
       },
       {
         title: 'الهندسة المعلوماتية (الذكاء الصنعي و NLP)',
         org: 'جامعة دمشق · كلية الهندسة المعلوماتية',
         date: '2021 – الآن (السنة الخامسة)',
+        badges: ['قسم الذكاء الصنعي و NLP', 'الرؤية الحاسوبية', 'الروبوتية'],
         desc: 'قسم هندسة الذكاء الصنعي ومعالجة اللغات الطبيعية: التعلم الآلي، الشبكات العصبونية، الرؤية الحاسوبية، NLP، الروبوتية، نظم قواعد المعرفة، المترجمات، الجبر الخطي، والتحليل العددي.'
       },
       {
         title: 'الشهادات الأكاديمية والتكريمات',
         org: 'UoPeople و Harvard CS50 AI',
         date: '2021 – 2026',
+        badges: ['شهادة علم البيانات', 'شهادة أمن الشبكات'],
         desc: 'منحة دراسية كاملة لمدة 4 سنوات (UoPeople) • شهادتان جامعيتان في علم البيانات وأمن الشبكات • شهادة CS50 AI من جامعة هارفارد (درجة 100%).'
       }
     ]
@@ -730,6 +793,7 @@
   const SKILLS = [
     {
       code: 'S-01',
+      icon: 'mobile',
       title: { en: 'Mobile & Desktop', ar: 'الموبايل وسطح المكتب' },
       items: [
         'Flutter (iOS/Android/Web/Desktop)',
@@ -743,6 +807,7 @@
     },
     {
       code: 'S-02',
+      icon: 'ai',
       title: { en: 'AI, Vision & Robotics', ar: 'الذكاء الاصطناعي والروبوتية' },
       items: [
         'Python',
@@ -758,6 +823,7 @@
     },
     {
       code: 'S-03',
+      icon: 'systems',
       title: { en: 'Backend, Systems & Tools', ar: 'الخلفية، الأنظمة والأدوات' },
       items: [
         'FastAPI',
@@ -910,9 +976,14 @@
     if (!grid) return;
     grid.innerHTML = PILLARS.map(
       (p) => `
-      <article class="pillar-card glass-panel tilt-card" data-pillar-filter="${p.filter}" tabindex="0" role="button">
+      <article class="pillar-card glass-panel mhb-card tilt-card" data-pillar-filter="${p.filter}" tabindex="0" role="button">
+        <span class="mhb-bracket-tl" aria-hidden="true"></span>
+        <span class="mhb-bracket-br" aria-hidden="true"></span>
         <div class="pillar-top">
-          <span class="pillar-idx mono">${p.code}</span>
+          <div class="pillar-head-left">
+            <span class="mhb-icon-badge" aria-hidden="true">${DOMAIN_ICONS[p.icon] || ''}</span>
+            <span class="pillar-idx mono">${p.code}</span>
+          </div>
           <span class="pillar-arrow" aria-hidden="true">↗</span>
         </div>
         <h3 class="pillar-title">${p.title[currentLang]}</h3>
@@ -946,13 +1017,61 @@
     if (!grid) return;
     const filtered = getFilteredProjects();
     const inspectText = UI_TEXT[currentLang].inspectLabel;
+    const showSpotlight = currentFilter === 'all';
 
     grid.innerHTML = filtered
       .map((p, idx) => {
         const num = String(idx + 1).padStart(2, '0');
         const dateStr = typeof p.date === 'string' ? p.date : p.date[currentLang];
+        const metricStr = p.metric ? p.metric[currentLang] : '';
+
+        // Flagship Spotlight Horizontal Showcase Card for #01 when viewing All (1 full-width + 5x3 = 16 balanced grid!)
+        if (showSpotlight && idx === 0 && p.spotlightKpis) {
+          const kpis = p.spotlightKpis[currentLang] || [];
+          const bullets = (p.highlights[currentLang] || []).slice(0, 2);
+          return `
+          <article class="project-card glass-panel mhb-card tilt-card is-spotlight" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[currentLang]}">
+            <span class="mhb-bracket-tl" aria-hidden="true"></span>
+            <span class="mhb-bracket-br" aria-hidden="true"></span>
+            <div class="project-thumb-wrap">
+              <img src="${assetPath(p.thumb)}" alt="${p.title[currentLang]}" class="project-thumb" loading="eager" width="640" height="360" />
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="spotlight-eyebrow mono">${UI_TEXT[currentLang].spotlightBadge}</span>
+                <span class="mono project-date">${dateStr}</span>
+              </div>
+              <div class="project-cat-group">
+                <span class="project-cat">${p.catLabel[currentLang]}</span>
+              </div>
+              <h3 class="project-title">${p.title[currentLang]}</h3>
+              <p class="project-desc">${p.summary[currentLang]}</p>
+              <div class="spotlight-kpis">
+                ${kpis.map(([val, lbl]) => `<span class="spotlight-kpi"><strong>${val}</strong> ${lbl}</span>`).join('')}
+              </div>
+              <ul class="spotlight-bullets">
+                ${bullets.map((b) => `<li>${b}</li>`).join('')}
+              </ul>
+              <div class="spotlight-actions">
+                <span class="btn btn-primary" aria-hidden="true">${UI_TEXT[currentLang].readCaseStudy}</span>
+                ${
+                  p.url
+                    ? `<a href="${p.url}" target="_blank" rel="noopener" class="btn btn-outline card-direct-link">${UI_TEXT[currentLang].githubShort}</a>`
+                    : ''
+                }
+              </div>
+            </div>
+          </article>`;
+        }
+
+        const directActionHtml = p.url
+          ? `<a href="${p.url}" target="_blank" rel="noopener" class="card-gh-btn card-direct-link" aria-label="${UI_TEXT[currentLang].openGithubAria}: ${p.title[currentLang]}" title="GitHub ↗">${DOMAIN_ICONS.github}</a>`
+          : `<span class="card-prop-icon" title="${UI_TEXT[currentLang].commercialNote}" aria-label="${UI_TEXT[currentLang].proprietaryAria}">${DOMAIN_ICONS.lock}</span>`;
+
         return `
-        <article class="project-card glass-panel tilt-card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[currentLang]}">
+        <article class="project-card glass-panel mhb-card tilt-card" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.title[currentLang]}">
+          <span class="mhb-bracket-tl" aria-hidden="true"></span>
+          <span class="mhb-bracket-br" aria-hidden="true"></span>
           <div class="project-thumb-wrap">
             <img src="${assetPath(p.thumb)}" alt="${p.title[currentLang]}" class="project-thumb" loading="lazy" width="640" height="360" />
           </div>
@@ -966,6 +1085,7 @@
             </div>
             <h3 class="project-title">${p.title[currentLang]}</h3>
             <p class="project-desc">${p.summary[currentLang]}</p>
+            ${metricStr ? `<div class="project-kpi-row"><span class="project-kpi-pill">${metricStr}</span></div>` : ''}
             <div class="project-foot">
               <div class="tag-row">
                 ${p.tags
@@ -973,12 +1093,19 @@
                   .map((t) => `<span class="tag">${t}</span>`)
                   .join('')}
               </div>
-              <span class="project-inspect" aria-hidden="true">${inspectText}</span>
+              <div class="card-foot-actions">
+                ${directActionHtml}
+                <span class="project-inspect" aria-hidden="true">${inspectText}</span>
+              </div>
             </div>
           </div>
         </article>`;
       })
       .join('');
+
+    grid.querySelectorAll('.card-direct-link').forEach((link) => {
+      link.addEventListener('click', (e) => e.stopPropagation());
+    });
 
     grid.querySelectorAll('.project-card').forEach((card) => {
       const open = () => openModal(card.dataset.id, card);
@@ -1000,13 +1127,18 @@
     el.innerHTML = items
       .map(
         (item) => `
-      <article class="timeline-card glass-panel">
+      <article class="timeline-card glass-panel mhb-card">
         <div class="tl-head">
           <h3 class="tl-title">${item.title}</h3>
           <span class="tl-date">${item.date}</span>
         </div>
         <div class="tl-org">${item.org}</div>
         <p class="tl-desc">${item.desc}</p>
+        ${
+          item.badges && item.badges.length
+            ? `<div class="tl-badges">${item.badges.map((b) => `<span class="tl-pill">${b}</span>`).join('')}</div>`
+            : ''
+        }
       </article>
     `
       )
@@ -1018,9 +1150,14 @@
     if (!grid) return;
     grid.innerHTML = SKILLS.map(
       (group) => `
-      <article class="skill-box glass-panel">
+      <article class="skill-box glass-panel mhb-card">
+        <span class="mhb-bracket-tl" aria-hidden="true"></span>
+        <span class="mhb-bracket-br" aria-hidden="true"></span>
         <div class="skill-box-head">
-          <h3>${group.title[currentLang]}</h3>
+          <div class="skill-head-left">
+            <span class="mhb-icon-badge" aria-hidden="true">${DOMAIN_ICONS[group.icon] || ''}</span>
+            <h3>${group.title[currentLang]}</h3>
+          </div>
           <span class="skill-code mono">${group.code}</span>
         </div>
         <div class="tag-row">
@@ -1243,6 +1380,24 @@
     });
   });
 
+  // Live Vertical Copper Progress Rail synced to 3D Scroll Path
+  const chapterRail = document.getElementById('chapterRail');
+  const railPctEl = document.getElementById('railPct');
+
+  function updateRailProgress(progress) {
+    const clamped = Math.max(0, Math.min(1, Number(progress) || 0));
+    if (chapterRail) {
+      chapterRail.style.setProperty('--scroll-progress', clamped.toFixed(4));
+    }
+    if (railPctEl) {
+      railPctEl.textContent = `${Math.round(clamped * 100)}%`;
+    }
+  }
+
+  window.addEventListener('mhb:scroll-progress', (e) => {
+    updateRailProgress(e.detail.progress);
+  });
+
   window.addEventListener('mhb:chapter', (e) => {
     updateActiveChapterUI(e.detail.index);
   });
@@ -1254,6 +1409,8 @@
     if (navbar) navbar.classList.toggle('scrolled', y > 24);
     revealSweep();
     if (!window.MHBScene || !window.MHBScene.getState().webgl) {
+      const maxS = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      updateRailProgress(y / maxS);
       const mid = y + window.innerHeight * 0.4;
       let active = 0;
       CHAPTER_IDS.forEach((cid, i) => {

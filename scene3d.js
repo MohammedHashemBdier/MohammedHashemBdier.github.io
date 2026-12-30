@@ -1,167 +1,113 @@
 /**
- * MHB Architectural Spatial Observatory — Three.js (r170) Engine
- * Procedural 3D Isometric MHB Core, twin copper orbital gimbals,
- * scroll-choreographed 6-chapter camera & explosion transitions,
- * project-category geometric morphs, Dark/Light theme sync, and RTL mirroring.
+ * MHB Architectural Spatial Observatory — Three.js (r170) Engine (Iteration 2)
+ * 1. Exact CNC-Sculpted 3D MHB Brand Logo Cube (beveled M top ribs curving into
+ *    front-left H + iconic solid brushed-copper #D28B5C lower-center pillar +
+ *    front-right beveled B with twin rounded cavities + matching 360° back relief +
+ *    brushed-copper outer brand ring).
+ * 2. Continuous 3D Architectural Scroll Path (CatmullRomCurve3 + blueprint conduit +
+ *    progressive illuminated copper TubeGeometry synced to scroll + 6 tangent-aligned
+ *    3D waypoint portal rings + travelling light sparks + smooth camera glide).
+ * 3. Live Dark/Light theme sync, EN/AR RTL mirroring, 5 category morphs, and adaptive DPR.
  */
 import * as THREE from './assets/vendor/three.module.min.js';
 
 const THEMES = {
   dark: {
     fogColor: 0x00101c,
-    fogDensity: 0.042,
-    ambientColor: 0x467294,
-    ambientIntensity: 0.85,
-    hemiSky: 0x90c2e7,
+    fogDensity: 0.032,
+    ambientColor: 0x5483a8,
+    ambientIntensity: 0.95,
+    hemiSky: 0xaad4f5,
     hemiGround: 0x00101c,
-    hemiIntensity: 0.55,
-    keyColor: 0xffe4ce,
-    keyIntensity: 2.85,
+    hemiIntensity: 0.65,
+    keyColor: 0xffe8d6,
+    keyIntensity: 2.95,
     rimColor: 0xd28b5c,
     rimIntensity: 3.1,
-    fillColor: 0x3490cc,
-    fillIntensity: 1.75,
-    navyBlockColor: 0x0f3d5e,
-    navyBlockEmissive: 0x041a2b,
-    navyBlockRoughness: 0.25,
-    navyBlockMetalness: 0.68,
-    copperBlockColor: 0xd28b5c,
-    copperBlockEmissive: 0x522810,
-    edgeColor: 0xe6a67a,
-    edgeOpacity: 0.58,
+    fillColor: 0x3b95d1,
+    fillIntensity: 1.85,
+    // Sculpted MHB Brand Cube materials (Dark Observatory)
+    navyColor: 0x11456b,
+    navyEmissive: 0x041d30,
+    navyRoughness: 0.23,
+    navyMetalness: 0.64,
+    copperColor: 0xe09562,
+    copperEmissive: 0x6b3212,
+    copperRoughness: 0.19,
+    copperMetalness: 0.85,
+    coreColor: 0xe8f2fa,
+    coreEmissive: 0x648aa8,
+    coreEmissiveIntensity: 0.72,
+    edgeColor: 0xebb995,
+    edgeOpacity: 0.52,
     ringPrimaryColor: 0xd28b5c,
-    ringPrimaryEmissive: 0x3a1c0a,
+    ringPrimaryEmissive: 0x46200b,
     ringSecondaryColor: 0xebb995,
-    haloColor: 0x6ea0c2,
-    haloOpacity: 0.22,
-    heartColor: 0xebb995,
-    heartEmissive: 0xd28b5c,
+    // 3D Scroll Path materials
+    guideTubeColor: 0x4f7f9e,
+    guideTubeOpacity: 0.22,
+    activeTubeColor: 0xd28b5c,
+    activeTubeEmissive: 0x7c3d18,
+    filamentColor: 0xd28b5c,
+    filamentOpacity: 0.18,
+    waypointBaseColor: 0x477391,
+    waypointActiveColor: 0xebb995,
     particlePrimary: 0xd28b5c,
     particleSecondary: 0x8eb8d6,
-    particleOpacity: 0.72,
+    particleOpacity: 0.62,
     constellationLineColor: 0xd28b5c,
-    constellationLineOpacity: 0.13
+    constellationLineOpacity: 0.11
   },
   light: {
     fogColor: 0xf3f6fa,
-    fogDensity: 0.032,
-    ambientColor: 0xeef4fa,
-    ambientIntensity: 1.45,
-    hemiSky: 0xffffff,
-    hemiGround: 0xcbd9e6,
-    hemiIntensity: 1.0,
-    keyColor: 0xfff8f2,
-    keyIntensity: 2.15,
-    rimColor: 0xc87842,
-    rimIntensity: 1.85,
-    fillColor: 0x7ba3c0,
-    fillIntensity: 1.05,
-    navyBlockColor: 0xd4e1ec,
-    navyBlockEmissive: 0x1b3347,
-    navyBlockRoughness: 0.36,
-    navyBlockMetalness: 0.32,
-    copperBlockColor: 0xc97b46,
-    copperBlockEmissive: 0x301607,
-    edgeColor: 0x3a627f,
-    edgeOpacity: 0.42,
-    ringPrimaryColor: 0xc27440,
-    ringPrimaryEmissive: 0x240e04,
-    ringSecondaryColor: 0x4f748f,
-    haloColor: 0x284e69,
-    haloOpacity: 0.16,
-    heartColor: 0xd28b5c,
-    heartEmissive: 0xb96b38,
-    particlePrimary: 0xb96b38,
-    particleSecondary: 0x3a627f,
-    particleOpacity: 0.42,
-    constellationLineColor: 0x3a627f,
-    constellationLineOpacity: 0.1
+    fogDensity: 0.026,
+    ambientColor: 0xdce6f0,
+    ambientIntensity: 1.05,
+    hemiSky: 0xf7fbff,
+    hemiGround: 0xaec4d8,
+    hemiIntensity: 0.68,
+    keyColor: 0xfff6ee,
+    keyIntensity: 2.05,
+    rimColor: 0xc97b46,
+    rimIntensity: 1.75,
+    fillColor: 0x4c7fa4,
+    fillIntensity: 0.85,
+    // Official MHB Brand Logo colors on porcelain (1.png / Artboard 1-100.jpg)
+    navyColor: 0x022136,
+    navyEmissive: 0x000c17,
+    navyRoughness: 0.27,
+    navyMetalness: 0.34,
+    copperColor: 0xd28b5c,
+    copperEmissive: 0x3b1b08,
+    copperRoughness: 0.24,
+    copperMetalness: 0.78,
+    coreColor: 0xf8fbfe,
+    coreEmissive: 0xd8e6f2,
+    coreEmissiveIntensity: 0.55,
+    edgeColor: 0x1e4663,
+    edgeOpacity: 0.34,
+    ringPrimaryColor: 0xc87a46,
+    ringPrimaryEmissive: 0x2b1204,
+    ringSecondaryColor: 0x00263e,
+    // 3D Scroll Path materials (Light Mode)
+    guideTubeColor: 0x00263e,
+    guideTubeOpacity: 0.14,
+    activeTubeColor: 0xb86a38,
+    activeTubeEmissive: 0x4a230b,
+    filamentColor: 0x00263e,
+    filamentOpacity: 0.12,
+    waypointBaseColor: 0x274c66,
+    waypointActiveColor: 0xb86a38,
+    particlePrimary: 0xb86a38,
+    particleSecondary: 0x274c66,
+    particleOpacity: 0.38,
+    constellationLineColor: 0x274c66,
+    constellationLineOpacity: 0.08
   }
 };
 
 const CHAPTER_IDS = ['top', 'craft', 'projects', 'experience', 'skills', 'contact'];
-
-// Chapter choreography keyframes (x is multiplied by dirSign: +1 LTR, -1 RTL)
-const CHAPTERS = [
-  // 0: Hero (#top) — tightly assembled isometric core framed unobstructed above the portrait
-  {
-    camPos: [0.0, 0.25, 8.8],
-    lookAt: [0.0, 0.0, 0.0],
-    coreOffset: [2.55, 1.32, -0.55],
-    mobileCoreOffset: [0.0, -1.75, -2.9],
-    coreScale: 0.86,
-    explode: 0.02,
-    ringScale: 0.9,
-    ringTilt: [0.38, 0.22],
-    spinSpeed: 0.22,
-    heartScale: 0.82
-  },
-  // 1: Engineering Philosophy & Metrics (#craft) — exploded architectural blueprint view
-  {
-    camPos: [0.25, 0.65, 8.5],
-    lookAt: [0.0, 0.0, 0.0],
-    coreOffset: [-1.85, 0.05, -0.35],
-    mobileCoreOffset: [0.0, 0.2, -2.0],
-    coreScale: 0.95,
-    explode: 0.92,
-    ringScale: 1.15,
-    ringTilt: [0.95, -0.45],
-    spinSpeed: 0.34,
-    heartScale: 1.38
-  },
-  // 2: Projects Showcase (#projects) — wide serene isometric vantage + category morph stage
-  {
-    camPos: [0.0, 1.35, 10.2],
-    lookAt: [0.0, -0.15, 0.0],
-    coreOffset: [2.55, 0.35, -1.1],
-    mobileCoreOffset: [0.0, 0.45, -2.6],
-    coreScale: 0.88,
-    explode: 0.34,
-    ringScale: 1.08,
-    ringTilt: [0.65, 0.72],
-    spinSpeed: 0.18,
-    heartScale: 1.05
-  },
-  // 3: Experience & Education (#experience) — lateral architectural arc
-  {
-    camPos: [-0.45, -0.25, 8.9],
-    lookAt: [0.0, 0.0, 0.0],
-    coreOffset: [-2.15, -0.2, -0.6],
-    mobileCoreOffset: [0.0, -0.2, -2.2],
-    coreScale: 0.92,
-    explode: 0.26,
-    ringScale: 1.12,
-    ringTilt: [-0.52, 0.62],
-    spinSpeed: 0.16,
-    heartScale: 0.95
-  },
-  // 4: Core Tech Stack (#skills) — expanded orbital planetary telemetry field
-  {
-    camPos: [0.2, 0.85, 9.4],
-    lookAt: [0.0, 0.0, 0.0],
-    coreOffset: [1.95, -0.1, -0.75],
-    mobileCoreOffset: [0.0, 0.1, -2.3],
-    coreScale: 0.9,
-    explode: 0.58,
-    ringScale: 1.34,
-    ringTilt: [1.18, 0.32],
-    spinSpeed: 0.26,
-    heartScale: 1.18
-  },
-  // 5: Contact CTA (#contact) — reassembled luminous copper-ringed beacon
-  {
-    camPos: [0.0, 0.15, 7.6],
-    lookAt: [0.0, 0.0, 0.0],
-    coreOffset: [0.0, 0.1, -1.2],
-    mobileCoreOffset: [0.0, 0.2, -2.1],
-    coreScale: 1.06,
-    explode: 0.0,
-    ringScale: 1.18,
-    ringTilt: [0.28, -0.18],
-    spinSpeed: 0.28,
-    heartScale: 1.0
-  }
-];
+const WAYPOINT_T = [0.0, 0.22, 0.38, 0.68, 0.84, 1.0];
 
 function createCircleParticleTexture() {
   const size = 64;
@@ -171,14 +117,33 @@ function createCircleParticleTexture() {
   const ctx = c.getContext('2d');
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.35, 'rgba(255,255,255,0.85)');
-  grad.addColorStop(0.7, 'rgba(255,255,255,0.2)');
+  grad.addColorStop(0.38, 'rgba(255,255,255,0.82)');
+  grad.addColorStop(0.72, 'rgba(255,255,255,0.18)');
   grad.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(c);
   tex.needsUpdate = true;
   return tex;
+}
+
+/**
+ * Helper: builds a 2D rounded-corner rectangle path with per-corner radii
+ * (tl = top-left, tr = top-right, br = bottom-right, bl = bottom-left).
+ */
+function buildRoundedRectPath(x0, y0, x1, y1, rTL, rTR, rBR, rBL, isHole = false) {
+  const p = isHole ? new THREE.Path() : new THREE.Shape();
+  p.moveTo(x0 + rBL, y0);
+  p.lineTo(x1 - rBR, y0);
+  if (rBR > 0) p.absarc(x1 - rBR, y0 + rBR, rBR, -Math.PI / 2, 0, false);
+  p.lineTo(x1, y1 - rTR);
+  if (rTR > 0) p.absarc(x1 - rTR, y1 - rTR, rTR, 0, Math.PI / 2, false);
+  p.lineTo(x0 + rTL, y1);
+  if (rTL > 0) p.absarc(x0 + rTL, y1 - rTL, rTL, Math.PI / 2, Math.PI, false);
+  p.lineTo(x0, y0 + rBL);
+  if (rBL > 0) p.absarc(x0 + rBL, y0 + rBL, rBL, Math.PI, Math.PI * 1.5, false);
+  p.closePath();
+  return p;
 }
 
 class MHBSceneController {
@@ -189,6 +154,9 @@ class MHBSceneController {
       rtl: document.documentElement.dir === 'rtl',
       category: 'all',
       activeChapter: 0,
+      scrollProgress: 0,
+      pathActive: true,
+      logoType: 'mhb-brand-cube',
       motionEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       webgl: false
     };
@@ -200,25 +168,23 @@ class MHBSceneController {
     this.elapsed = 0;
     this.isMobile = window.innerWidth < 960;
     this.heroVisualNdcX = null;
-    this.scrollProgress = 0;
-    this.chapterWeights = { index: 0, next: 0, alpha: 0 };
 
-    // Smoothed live interpolation values
+    this.targetU = 0;
+    this.smoothU = 0;
     this.cur = {
-      camPos: new THREE.Vector3(0, 0.35, 8.2),
-      lookAt: new THREE.Vector3(0, 0, 0),
-      coreOffset: new THREE.Vector3(2.15, 0.15, 0),
-      coreScale: 1.0,
-      explode: 0.04,
-      ringScale: 1.0,
-      ringTiltX: 0.42,
-      ringTiltZ: 0.25,
-      spinSpeed: 0.22,
-      heartScale: 0.85,
-      dirSign: this.state.rtl ? -1 : 1
+      camPos: new THREE.Vector3(0, 0.25, 8.8),
+      lookAt: new THREE.Vector3(0, 0.2, -0.35),
+      explode: 0,
+      aiWeight: 0,
+      roboWeight: 0,
+      sysWeight: 0
     };
 
-    this.blocks = [];
+    this.sculptParts = [];
+    this.waypoints = [];
+    this.sparks = [];
+    this.pathDisposable = [];
+
     this.init();
   }
 
@@ -242,7 +208,7 @@ class MHBSceneController {
 
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = 1.14;
     this.updatePixelRatio();
 
     this.scene = new THREE.Scene();
@@ -253,21 +219,28 @@ class MHBSceneController {
       42,
       window.innerWidth / Math.max(window.innerHeight, 1),
       0.1,
-      100
+      120
     );
     this.camera.position.copy(this.cur.camPos);
 
     this.buildLights(t);
-    this.buildCoreSculpture(t);
+    this.buildSculptedMHBLogo(t);
     this.buildOrbitalRings(t);
+    this.buildMorphAttachments(t);
+
+    this.pathGroup = new THREE.Group();
+    this.scene.add(this.pathGroup);
+
     this.buildConstellation(t);
 
     this.handleResize();
     this.computeScrollState();
-    this.snapToCurrentChapter();
+    this.smoothU = this.targetU;
+    this.snapCameraAndLogo();
     this.bindEvents();
 
-    // Render initial crisp frame immediately (even if reduced motion is active)
+    // Pre-compile WebGL shaders before initial paint for crisp immediate first frame
+    this.renderer.compile(this.scene, this.camera);
     this.renderFrame(0.016);
     if (this.state.motionEnabled) {
       this.startLoop();
@@ -288,40 +261,63 @@ class MHBSceneController {
     this.scene.add(this.hemiLight);
 
     this.keyLight = new THREE.DirectionalLight(t.keyColor, t.keyIntensity);
-    this.keyLight.position.set(5, 7, 8);
+    this.keyLight.position.set(6, 9, 10);
     this.scene.add(this.keyLight);
 
-    this.rimLight = new THREE.PointLight(t.rimColor, t.rimIntensity, 24, 1.4);
-    this.rimLight.position.set(-4.5, -2.5, 4.5);
+    this.rimLight = new THREE.PointLight(t.rimColor, t.rimIntensity, 28, 1.3);
+    this.rimLight.position.set(-4.5, 2.0, 5.5);
     this.scene.add(this.rimLight);
 
-    this.fillLight = new THREE.PointLight(t.fillColor, t.fillIntensity, 22, 1.5);
-    this.fillLight.position.set(4.5, -3.5, -3.0);
+    this.fillLight = new THREE.PointLight(t.fillColor, t.fillIntensity, 26, 1.4);
+    this.fillLight.position.set(5.0, -3.0, -2.5);
     this.scene.add(this.fillLight);
   }
 
-  buildCoreSculpture(t) {
+  /**
+   * Builds the exact CNC-sculpted 3D MHB Brand Logo Cube matching 1.png & Artboard 1-100.jpg:
+   * - Top (+Y) geometric M with 3 parallel beveled ribs & solid back spine
+   * - Front-Left (+Z) continuous H stems curving smoothly over the +Y/+Z ridge +
+   *   iconic brushed-copper (#D28B5C) lower-center pillar below the crisp horizontal gap
+   * - Front-Right (+X) geometric B slab with twin rounded-D cavity cutouts
+   * - Recessed luminous architectural inner core so M-H-B negative space pops cleanly
+   * - Matching back-face M-H-B relief craft for full 360° polish
+   */
+  buildSculptedMHBLogo(t) {
     this.stageGroup = new THREE.Group();
     this.scene.add(this.stageGroup);
 
-    this.coreGroup = new THREE.Group();
-    // Classic MHB isometric view angle
-    this.coreGroup.rotation.set(0.58, Math.PI / 4, 0.0);
-    this.stageGroup.add(this.coreGroup);
+    // Mounted copper headlight travels with the MHB Logo to illuminate the 3D scroll path & portals
+    this.logoHeadlight = new THREE.PointLight(t.copperColor, 2.4, 10.5, 1.5);
+    this.logoHeadlight.position.set(0, 0.3, 1.4);
+    this.stageGroup.add(this.logoHeadlight);
 
-    // Shared materials
+    this.logoPivot = new THREE.Group();
+    // Classic MHB Isometric view: Ry(-45°) puts +Z front-left (H) and +X front-right (B),
+    // then Rx(+34°) reveals +Y top (M)!
+    this.logoPivot.rotation.set(0.58, -Math.PI / 4, 0.0);
+    this.stageGroup.add(this.logoPivot);
+
+    // Shared PBR materials
     this.navyMat = new THREE.MeshStandardMaterial({
-      color: t.navyBlockColor,
-      emissive: t.navyBlockEmissive,
-      roughness: t.navyBlockRoughness,
-      metalness: t.navyBlockMetalness
+      color: t.navyColor,
+      emissive: t.navyEmissive,
+      roughness: t.navyRoughness,
+      metalness: t.navyMetalness
     });
 
     this.copperMat = new THREE.MeshStandardMaterial({
-      color: t.copperBlockColor,
-      emissive: t.copperBlockEmissive,
-      roughness: 0.22,
-      metalness: 0.86
+      color: t.copperColor,
+      emissive: t.copperEmissive,
+      roughness: t.copperRoughness,
+      metalness: t.copperMetalness
+    });
+
+    this.coreMat = new THREE.MeshStandardMaterial({
+      color: t.coreColor,
+      emissive: t.coreEmissive,
+      emissiveIntensity: t.coreEmissiveIntensity,
+      roughness: 0.32,
+      metalness: 0.12
     });
 
     this.edgeMat = new THREE.LineBasicMaterial({
@@ -330,131 +326,184 @@ class MHBSceneController {
       opacity: t.edgeOpacity
     });
 
-    const blockGeo = new THREE.BoxGeometry(0.49, 0.49, 0.49);
-    const blockEdgesGeo = new THREE.EdgesGeometry(blockGeo);
-    const spacing = 0.56;
+    const H = 0.86; // Cube half-extent (total width ~1.88 with bevels)
+    const wall = 0.24; // Sculpted plate thickness
+    const bevel = {
+      bevelEnabled: true,
+      bevelThickness: 0.022,
+      bevelSize: 0.018,
+      bevelSegments: 3,
+      curveSegments: 18
+    };
 
-    // 26 architectural isometric sub-blocks around the luminous center heart
-    let idx = 0;
-    for (let x = -1; x <= 1; x++) {
-      for (let y = -1; y <= 1; y++) {
-        for (let z = -1; z <= 1; z++) {
-          if (x === 0 && y === 0 && z === 0) continue;
+    // 0. Recessed Inner Architectural Core (seals interior cleanly behind carved M, H, B channels & twin B cutouts)
+    const coreSize = 1.5;
+    const coreMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(coreSize, coreSize, coreSize),
+      this.coreMat
+    );
+    this.logoPivot.add(coreMesh);
+    this.innerCoreMesh = coreMesh;
 
-          // Iconic copper architectural pillar (mirrors the copper lower-left bar in MHB cube emblem)
-          const isCopperPillar = (x === -1 && z === 1) || (x === 1 && y === 1 && z === 1);
-          const mesh = new THREE.Mesh(blockGeo, isCopperPillar ? this.copperMat : this.navyMat);
-          const edges = new THREE.LineSegments(blockEdgesGeo, this.edgeMat);
-          mesh.add(edges);
+    // Helper: creates a curved Y-Z L-rib wrapping from Top (+Y) over the rounded +Y/+Z shoulder onto Front-Left (+Z)
+    // Under rotation.y = +Math.PI/2: shape X -> world -Z, shape Y -> world +Y, extrude Z -> world +X
+    const makeCurvedRib = (xStart, xEnd, yBottom, roundBottomFront, backEndZ = -H) => {
+      const s = new THREE.Shape();
+      const R = 0.29;
+      const rIn = 0.08;
+      const rBot = roundBottomFront ? 0.22 : 0.0;
+      const frontX = -H; // maps to world +Z
+      const backX = -backEndZ; // maps to world backEndZ (-H -> +H)
 
-          const homePos = new THREE.Vector3(x * spacing, y * spacing, z * spacing);
-          const radial = homePos.clone().normalize();
-          const explodePos = homePos.clone().addScaledVector(radial, 0.88 + (idx % 3) * 0.16);
-
-          // Precompute 5 category morph formations
-          const formations = this.computeBlockFormations(x, y, z, idx, spacing, homePos);
-
-          mesh.position.copy(homePos);
-          this.coreGroup.add(mesh);
-
-          this.blocks.push({
-            mesh,
-            homePos,
-            explodePos,
-            formations,
-            curPos: homePos.clone(),
-            phase: idx * 0.41,
-            grid: [x, y, z],
-            isCopper: isCopperPillar
-          });
-          idx++;
-        }
+      s.moveTo(frontX + rBot, yBottom);
+      if (rBot > 0) {
+        s.absarc(frontX + rBot, yBottom + rBot, rBot, -Math.PI / 2, -Math.PI, true);
+      } else {
+        s.lineTo(frontX, yBottom);
       }
-    }
+      s.lineTo(frontX, H - R);
+      s.absarc(frontX + R, H - R, R, Math.PI, Math.PI / 2, true);
+      s.lineTo(backX, H);
+      s.lineTo(backX, H - wall);
+      s.lineTo(frontX + wall + rIn, H - wall);
+      s.absarc(frontX + wall + rIn, H - wall - rIn, rIn, Math.PI / 2, Math.PI, false);
+      s.lineTo(frontX + wall, yBottom);
+      s.closePath();
 
-    // Center Luminous Architectural Heart (revealed on exploded blueprint & AI/Robotics morphs)
-    this.heartGroup = new THREE.Group();
-    this.heartMat = new THREE.MeshStandardMaterial({
-      color: t.heartColor,
-      emissive: t.heartEmissive,
-      emissiveIntensity: 0.72,
-      roughness: 0.18,
-      metalness: 0.9
-    });
-    const heartCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), this.heartMat);
-    const heartWire = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.62, 0)),
-      new THREE.LineBasicMaterial({ color: t.ringSecondaryColor, transparent: true, opacity: 0.6 })
+      const depth = xEnd - xStart;
+      const geo = new THREE.ExtrudeGeometry(s, { depth, ...bevel });
+      const mesh = new THREE.Mesh(geo, this.navyMat);
+      mesh.rotation.y = Math.PI / 2;
+      mesh.position.x = xStart;
+      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), this.edgeMat));
+      return mesh;
+    };
+
+    const registerPart = (obj, normalVec) => {
+      this.logoPivot.add(obj);
+      this.sculptParts.push({
+        obj,
+        homePos: obj.position.clone(),
+        normal: normalVec.clone().normalize()
+      });
+    };
+
+    // 1. Rib 1 — Left outer stem of M & H (rounded bottom-left corner)
+    const rib1 = makeCurvedRib(-H, -0.45, -H, true);
+    registerPart(rib1, new THREE.Vector3(-0.35, 0.5, 0.78));
+
+    // 2. Rib 2 — Center stem of M curving into upper H crossbar (stops at y = +0.05)
+    const rib2 = makeCurvedRib(-0.24, 0.17, 0.05, false);
+    registerPart(rib2, new THREE.Vector3(0.0, 0.58, 0.8));
+
+    // 3. Rib 3 — Right stem of M & H (full height, leaving crisp vertical groove before B face)
+    const rib3 = makeCurvedRib(0.38, 0.74, -H, false);
+    registerPart(rib3, new THREE.Vector3(0.22, 0.5, 0.78));
+
+    // 4. Back Spine of M (top face +Y connecting all 3 ribs across z in [-H, -0.34])
+    const spineShape = buildRoundedRectPath(-H, -H, 0.74, -0.34, 0.04, 0.04, 0.06, 0.24);
+    const spineGeo = new THREE.ExtrudeGeometry(spineShape, { depth: wall, ...bevel });
+    // Rotate X by +90°: shape (x, y) -> world (x, z), extrude +Z -> world -Y
+    const spineMesh = new THREE.Mesh(spineGeo, this.navyMat);
+    spineMesh.rotation.x = Math.PI / 2;
+    spineMesh.position.y = H;
+    spineMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(spineGeo, 28), this.edgeMat));
+    registerPart(spineMesh, new THREE.Vector3(0, 1, -0.25));
+
+    // 5. THE ICONIC BRUSHED-COPPER PILLAR — Lower center of Front-Left H face (+Z)
+    const pillarShape = buildRoundedRectPath(-0.24, -H, 0.17, -0.14, 0.02, 0.02, 0.02, 0.02);
+    const pillarGeo = new THREE.ExtrudeGeometry(pillarShape, { depth: wall, ...bevel });
+    const copperPillar = new THREE.Mesh(pillarGeo, this.copperMat);
+    copperPillar.position.z = H - wall;
+    copperPillar.add(new THREE.LineSegments(new THREE.EdgesGeometry(pillarGeo, 26), this.edgeMat));
+    this.copperPillarMesh = copperPillar;
+    registerPart(copperPillar, new THREE.Vector3(0, -0.2, 1.0));
+
+    // 6. FRONT-RIGHT FACE (+X) — Geometric B with twin rounded-D cutouts (matching 1.png exactly!)
+    const buildBFaceMesh = (mat, isBack = false) => {
+      // Shape coords (u, v) under Ry(+90°): u in [-0.74, +0.86] maps to world z in [+0.74, -0.86]
+      const bShape = buildRoundedRectPath(-0.74, -H, H, 0.74, 0.24, 0.02, 0.24, 0.02);
+
+      // Upper B cutout hole (rounded top-left + rounded bottom-right, exact match to 1.png)
+      const upperHole = buildRoundedRectPath(-0.42, 0.05, 0.56, 0.43, 0.19, 0.02, 0.19, 0.02, true);
+      // Lower B cutout hole
+      const lowerHole = buildRoundedRectPath(-0.42, -0.53, 0.56, -0.15, 0.19, 0.02, 0.19, 0.02, true);
+      bShape.holes.push(upperHole, lowerHole);
+
+      const bGeo = new THREE.ExtrudeGeometry(bShape, { depth: wall, ...bevel });
+      const bMesh = new THREE.Mesh(bGeo, mat);
+      bMesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(bGeo, 28), this.edgeMat));
+      if (!isBack) {
+        bMesh.rotation.y = Math.PI / 2;
+        bMesh.position.x = H - wall;
+      } else {
+        bMesh.rotation.y = -Math.PI / 2;
+        bMesh.position.x = -(H - wall);
+      }
+      return bMesh;
+    };
+
+    const bFrontFace = buildBFaceMesh(this.navyMat, false);
+    registerPart(bFrontFace, new THREE.Vector3(1, 0, 0));
+
+    // 7. 360° BACK-FACE CRAFT (-X, -Z, -Y) so full-orbit angles look equally CNC-sculpted
+    const bBackFace = buildBFaceMesh(this.navyMat, true);
+    registerPart(bBackFace, new THREE.Vector3(-1, 0, 0));
+
+    // Back -Z face: matching architectural H relief + brushed-copper center bar
+    const backHGroup = new THREE.Group();
+    const backBarGeo = new THREE.ExtrudeGeometry(
+      buildRoundedRectPath(-0.74, -0.74, 0.74, 0.74, 0.18, 0.18, 0.18, 0.18),
+      { depth: 0.16, ...bevel }
     );
-    this.heartWireMat = heartWire.material;
-    this.heartGroup.add(heartCore, heartWire);
-    this.coreGroup.add(this.heartGroup);
-  }
+    const backPlate = new THREE.Mesh(backBarGeo, this.navyMat);
+    backPlate.rotation.y = Math.PI;
+    backPlate.position.z = -(H - 0.16);
+    backPlate.add(new THREE.LineSegments(new THREE.EdgesGeometry(backBarGeo, 28), this.edgeMat));
+    backHGroup.add(backPlate);
 
-  computeBlockFormations(x, y, z, idx, spacing, homePos) {
-    // 1. ALL — Canonical Isometric MHB Cube
-    const all = homePos.clone();
-
-    // 2. FLUTTER — Clean Architecture 3-Layer Floating UI Strata (Domain / Data / Presentation)
-    const flutter = new THREE.Vector3(
-      x * 0.74 + z * 0.14,
-      y * 0.92,
-      z * 0.74 - x * 0.14
+    const backCopperBar = new THREE.Mesh(
+      new THREE.BoxGeometry(0.36, 0.66, 0.08),
+      this.copperMat
     );
+    backCopperBar.position.set(0, -0.34, -H + 0.02);
+    backHGroup.add(backCopperBar);
+    registerPart(backHGroup, new THREE.Vector3(0, 0, -1));
 
-    // 3. AI & VISION — 3D Multi-Layer Neural Lattice (Input -> Hidden -> Output planes)
-    const layerAngle = ((idx % 9) / 9) * Math.PI * 2;
-    const ringR = x === 0 ? 1.25 : 0.95;
-    const ai = new THREE.Vector3(
-      x * 1.15,
-      Math.cos(layerAngle) * ringR * 0.85,
-      Math.sin(layerAngle) * ringR * 0.85
+    // Bottom -Y architectural cap
+    const bottomCap = new THREE.Mesh(
+      new THREE.BoxGeometry(1.48, 0.16, 1.48),
+      this.navyMat
     );
-
-    // 4. ROBOTICS — Dual-Axis Kinematic Gimbal / Articulated Arm Cluster
-    const armSign = idx % 2 === 0 ? 1 : -1;
-    const step = (idx % 13) / 12;
-    const robotics = new THREE.Vector3(
-      armSign * (0.45 + step * 1.15),
-      (step - 0.5) * 1.55,
-      Math.sin(step * Math.PI * 2) * 0.55 * armSign
-    );
-
-    // 5. DESKTOP & SYSTEMS — Precision Diamond Crystalline Matrix
-    const systems = new THREE.Vector3(
-      (x - z) * spacing * 0.88,
-      y * spacing * 1.08,
-      (x + z) * spacing * 0.88
-    );
-
-    return { all, flutter, ai, robotics, systems };
+    bottomCap.position.y = -(H - 0.08);
+    registerPart(bottomCap, new THREE.Vector3(0, -1, 0));
   }
 
   buildOrbitalRings(t) {
     this.ringGroup = new THREE.Group();
     this.stageGroup.add(this.ringGroup);
 
-    // Primary Brushed-Copper MHB Ring
+    // Signature Brushed-Copper Brand Ring (echoing Artboard 1-100.jpg)
     this.ringPrimaryMat = new THREE.MeshStandardMaterial({
       color: t.ringPrimaryColor,
       emissive: t.ringPrimaryEmissive,
-      roughness: 0.24,
+      roughness: 0.22,
       metalness: 0.88
     });
     this.ringPrimary = new THREE.Mesh(
-      new THREE.TorusGeometry(2.08, 0.028, 16, 128),
+      new THREE.TorusGeometry(1.76, 0.044, 18, 128),
       this.ringPrimaryMat
     );
     this.ringGroup.add(this.ringPrimary);
 
-    // Precision architectural degree ticks around the primary copper ring
+    // Fine architectural degree ticks inside primary brand ring
     const tickPositions = [];
     const tickCount = 48;
     for (let i = 0; i < tickCount; i++) {
       const a = (i / tickCount) * Math.PI * 2;
       const major = i % 6 === 0;
-      const rIn = major ? 1.92 : 1.98;
-      const rOut = 2.04;
+      const rIn = major ? 1.6 : 1.66;
+      const rOut = 1.71;
       tickPositions.push(
         Math.cos(a) * rIn, Math.sin(a) * rIn, 0,
         Math.cos(a) * rOut, Math.sin(a) * rOut, 0
@@ -465,57 +514,247 @@ class MHBSceneController {
     this.tickMat = new THREE.LineBasicMaterial({
       color: t.edgeColor,
       transparent: true,
-      opacity: 0.45
+      opacity: 0.42
     });
     this.ringPrimary.add(new THREE.LineSegments(tickGeo, this.tickMat));
 
-    // Secondary Precision Gimbal Ring
+    // Secondary Precision Kinematic Gimbal Ring
     this.ringSecondaryMat = new THREE.MeshStandardMaterial({
       color: t.ringSecondaryColor,
       roughness: 0.3,
       metalness: 0.82,
       transparent: true,
-      opacity: 0.78
+      opacity: 0.72
     });
     this.ringSecondary = new THREE.Mesh(
-      new THREE.TorusGeometry(2.44, 0.013, 12, 128),
+      new THREE.TorusGeometry(2.08, 0.014, 12, 128),
       this.ringSecondaryMat
     );
-    this.ringSecondary.rotation.set(Math.PI / 3.1, Math.PI / 5, 0);
+    this.ringSecondary.rotation.set(Math.PI / 3.2, Math.PI / 5, 0);
     this.ringGroup.add(this.ringSecondary);
 
-    // 4 Orbiting Diamond Nodes on secondary gimbal
-    const nodeGeo = new THREE.OctahedronGeometry(0.068, 0);
+    // 4 Diamond Orbital Nodes on secondary gimbal
+    const nodeGeo = new THREE.OctahedronGeometry(0.062, 0);
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2;
       const node = new THREE.Mesh(nodeGeo, this.copperMat);
-      node.position.set(Math.cos(a) * 2.44, Math.sin(a) * 2.44, 0);
+      node.position.set(Math.cos(a) * 2.08, Math.sin(a) * 2.08, 0);
       this.ringSecondary.add(node);
     }
+  }
 
-    // Outer Architectural Blueprint Halo
-    const haloPts = [];
-    const haloSegs = 96;
-    for (let i = 0; i <= haloSegs; i++) {
-      const a = (i / haloSegs) * Math.PI * 2;
-      haloPts.push(new THREE.Vector3(Math.cos(a) * 2.95, Math.sin(a) * 2.95, 0));
+  /**
+   * Category-specific 3D morph attachments around the MHB Logo Cube:
+   * - 'ai': Orbiting copper neural synapse halo + filament lattice
+   * - 'systems': Precision architectural wireframe bounding cage
+   */
+  buildMorphAttachments(t) {
+    // AI Neural Synapse Halo
+    this.aiHaloGroup = new THREE.Group();
+    this.aiHaloGroup.scale.setScalar(0.001);
+    this.stageGroup.add(this.aiHaloGroup);
+
+    const nodeGeo = new THREE.OctahedronGeometry(0.075, 0);
+    const pts = [];
+    for (let i = 0; i < 12; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / 12);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 1.56;
+      const v = new THREE.Vector3(
+        r * Math.sin(phi) * Math.cos(theta),
+        r * Math.cos(phi),
+        r * Math.sin(phi) * Math.sin(theta)
+      );
+      pts.push(v);
+      const n = new THREE.Mesh(nodeGeo, this.copperMat);
+      n.position.copy(v);
+      this.aiHaloGroup.add(n);
     }
-    const haloGeo = new THREE.BufferGeometry().setFromPoints(haloPts);
-    this.haloMat = new THREE.LineBasicMaterial({
-      color: t.haloColor,
+    const synLines = [];
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        if (pts[i].distanceTo(pts[j]) < 1.95) {
+          synLines.push(pts[i].x, pts[i].y, pts[i].z, pts[j].x, pts[j].y, pts[j].z);
+        }
+      }
+    }
+    const synGeo = new THREE.BufferGeometry();
+    synGeo.setAttribute('position', new THREE.Float32BufferAttribute(synLines, 3));
+    this.aiLineMat = new THREE.LineBasicMaterial({
+      color: t.copperColor,
       transparent: true,
-      opacity: t.haloOpacity
+      opacity: 0.52
     });
-    this.haloRing = new THREE.LineLoop(haloGeo, this.haloMat);
-    this.haloRing.rotation.set(-Math.PI / 4, Math.PI / 6, 0);
-    this.ringGroup.add(this.haloRing);
+    this.aiHaloGroup.add(new THREE.LineSegments(synGeo, this.aiLineMat));
+
+    // Systems Precision Wireframe Architectural Bounding Cage
+    this.sysCageMat = new THREE.LineBasicMaterial({
+      color: t.edgeColor,
+      transparent: true,
+      opacity: 0.0
+    });
+    const cageGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.18, 2.18, 2.18));
+    this.sysCage = new THREE.LineSegments(cageGeo, this.sysCageMat);
+    this.logoPivot.add(this.sysCage);
+  }
+
+  /**
+   * Builds (or rebuilds on resize/RTL toggle) the continuous 3D Scroll Path:
+   * - CatmullRomCurve3 weaving gracefully from Hero (y=+1.35) down to Contact (y=-25.0)
+   * - Full translucent blueprint guide tube
+   * - Progressive illuminated metallic copper TubeGeometry driven by setDrawRange(scrollProgress)
+   * - Twin offset micro-filaments for architectural depth
+   * - 6 tangent-oriented 3D Waypoint Portal Rings at each chapter anchor
+   * - 4 travelling copper light sparks
+   */
+  rebuildScrollPath() {
+    if (!this.pathGroup) return;
+
+    // Cleanly dispose previous geometries/meshes
+    while (this.pathGroup.children.length > 0) {
+      this.pathGroup.remove(this.pathGroup.children[0]);
+    }
+    this.pathDisposable.forEach((d) => {
+      if (d && typeof d.dispose === 'function') d.dispose();
+    });
+    this.pathDisposable = [];
+    this.waypoints = [];
+    this.sparks = [];
+
+    const t = THEMES[this.state.theme];
+    const dirSign = this.state.rtl ? -1 : 1;
+
+    // Compute exact world X for Hero (t=0) aligned to .hero-visual column on desktop
+    let heroX = 2.48 * dirSign;
+    if (this.isMobile) {
+      heroX = 0.0;
+    } else if (this.heroVisualNdcX !== null && this.camera) {
+      const depth = 8.8 - (-0.35);
+      const halfH = Math.tan(THREE.MathUtils.degToRad(this.camera.fov * 0.5)) * depth;
+      const halfW = halfH * this.camera.aspect;
+      heroX = this.heroVisualNdcX * halfW;
+    }
+
+    const xAmp = this.isMobile ? 0.42 : window.innerWidth < 1180 ? 0.78 : 1.0;
+
+    // 8 sculpted control points from Hero (y=+1.35) down to Contact (y=-25.0)
+    const pts = [
+      new THREE.Vector3(heroX, this.isMobile ? -1.4 : 1.32, this.isMobile ? -2.4 : -0.35),
+      new THREE.Vector3(heroX * 0.35, -1.65, this.isMobile ? -2.2 : 0.28),
+      new THREE.Vector3(-2.35 * dirSign * xAmp, -4.4, this.isMobile ? -2.1 : 0.3),
+      new THREE.Vector3(2.65 * dirSign * xAmp, -9.0, this.isMobile ? -2.3 : -0.55),
+      new THREE.Vector3(-2.45 * dirSign * xAmp, -13.6, this.isMobile ? -2.2 : -0.45),
+      new THREE.Vector3(0.0, -17.5, this.isMobile ? -2.3 : -0.82),
+      new THREE.Vector3(2.15 * dirSign * xAmp, -21.2, this.isMobile ? -2.1 : 0.12),
+      new THREE.Vector3(0.0, -25.0, this.isMobile ? -2.2 : -0.88)
+    ];
+
+    this.scrollCurve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.45);
+
+    // 1. Full Blueprint Guide Conduit
+    const guideGeo = new THREE.TubeGeometry(this.scrollCurve, 220, 0.02, 8, false);
+    this.guideTubeMat = new THREE.MeshBasicMaterial({
+      color: t.guideTubeColor,
+      transparent: true,
+      opacity: t.guideTubeOpacity
+    });
+    const guideTube = new THREE.Mesh(guideGeo, this.guideTubeMat);
+    this.pathGroup.add(guideTube);
+    this.pathDisposable.push(guideGeo, this.guideTubeMat);
+
+    // 2. Progressive Illuminated Brushed-Copper Rail (drawRange grows with scrollProgress!)
+    const activeGeo = new THREE.TubeGeometry(this.scrollCurve, 220, 0.044, 10, false);
+    this.activeTubeGeo = activeGeo;
+    this.activeTubeTotalIndices = activeGeo.index ? activeGeo.index.count : 0;
+    this.activeTubeMat = new THREE.MeshStandardMaterial({
+      color: t.activeTubeColor,
+      emissive: t.activeTubeEmissive,
+      emissiveIntensity: 0.95,
+      roughness: 0.25,
+      metalness: 0.85
+    });
+    const activeTube = new THREE.Mesh(activeGeo, this.activeTubeMat);
+    this.pathGroup.add(activeTube);
+    this.pathDisposable.push(activeGeo, this.activeTubeMat);
+
+    // 3. Twin Parallel Architectural Micro-Filaments
+    const samplePts = this.scrollCurve.getPoints(160);
+    this.filamentMat = new THREE.LineBasicMaterial({
+      color: t.filamentColor,
+      transparent: true,
+      opacity: t.filamentOpacity
+    });
+    this.pathDisposable.push(this.filamentMat);
+
+    [-0.17, 0.17].forEach((offset) => {
+      const fPts = samplePts.map((v, i) => {
+        const wave = Math.sin(i * 0.14) * 0.05;
+        return new THREE.Vector3(v.x + offset, v.y, v.z + wave * Math.sign(offset));
+      });
+      const fGeo = new THREE.BufferGeometry().setFromPoints(fPts);
+      this.pathGroup.add(new THREE.Line(fGeo, this.filamentMat));
+      this.pathDisposable.push(fGeo);
+    });
+
+    // 4. Six 3D Waypoint Portal Rings oriented perpendicular to the curve tangent
+    const ringGeo = new THREE.TorusGeometry(0.68, 0.018, 12, 64);
+    const tickDiamondGeo = new THREE.OctahedronGeometry(0.048, 0);
+    this.pathDisposable.push(ringGeo, tickDiamondGeo);
+
+    WAYPOINT_T.forEach((wt, idx) => {
+      const pt = this.scrollCurve.getPointAt(wt);
+      const tan = this.scrollCurve.getTangentAt(wt).normalize();
+
+      const wpGroup = new THREE.Group();
+      wpGroup.position.copy(pt);
+      wpGroup.lookAt(pt.clone().add(tan));
+
+      const mat = new THREE.MeshStandardMaterial({
+        color: t.waypointBaseColor,
+        emissive: t.waypointBaseColor,
+        emissiveIntensity: 0.25,
+        roughness: 0.3,
+        metalness: 0.8,
+        transparent: true,
+        opacity: idx === 0 ? 0.18 : 0.42
+      });
+      this.pathDisposable.push(mat);
+
+      const ring = new THREE.Mesh(ringGeo, mat);
+      wpGroup.add(ring);
+
+      for (let k = 0; k < 4; k++) {
+        const a = (k / 4) * Math.PI * 2;
+        const d = new THREE.Mesh(tickDiamondGeo, mat);
+        d.position.set(Math.cos(a) * 0.68, Math.sin(a) * 0.68, 0);
+        wpGroup.add(d);
+      }
+
+      this.pathGroup.add(wpGroup);
+      this.waypoints.push({ group: wpGroup, mat, t: wt, index: idx });
+    });
+
+    // 5. Four Travelling Copper Light Sparks streaming along the active illuminated conduit
+    const sparkGeo = new THREE.OctahedronGeometry(0.072, 0);
+    this.sparkMat = new THREE.MeshBasicMaterial({
+      color: t.waypointActiveColor,
+      transparent: true,
+      opacity: 0.92
+    });
+    this.pathDisposable.push(sparkGeo, this.sparkMat);
+
+    for (let i = 0; i < 4; i++) {
+      const mesh = new THREE.Mesh(sparkGeo, this.sparkMat);
+      this.pathGroup.add(mesh);
+      this.sparks.push({ mesh, phase: i * 0.25 });
+    }
   }
 
   buildConstellation(t) {
     this.constellationGroup = new THREE.Group();
     this.scene.add(this.constellationGroup);
 
-    const count = this.isMobile ? 54 : 124;
+    const count = this.isMobile ? 64 : 165;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     this.particleCoords = [];
@@ -523,24 +762,23 @@ class MHBSceneController {
     const cPrimary = new THREE.Color(t.particlePrimary);
     const cSecondary = new THREE.Color(t.particleSecondary);
 
-    // Deterministic pseudo-random distribution for repeatable aesthetic composition
     let seed = 4219;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
 
+    // Distribute ambient spatial constellation across the entire 3D scroll corridor (y = +5 down to -29)
     for (let i = 0; i < count; i++) {
-      const x = (rand() - 0.5) * 18;
-      const y = (rand() - 0.5) * 11;
-      const z = (rand() - 0.5) * 9 - 2.6;
+      const x = (rand() - 0.5) * 20;
+      const y = 5.0 - rand() * 34.0;
+      const z = (rand() - 0.5) * 8 - 3.2;
       positions[i * 3] = x;
       positions[i * 3 + 1] = y;
       positions[i * 3 + 2] = z;
       this.particleCoords.push(new THREE.Vector3(x, y, z));
 
-      const isCopper = i % 3 === 0;
-      const col = isCopper ? cPrimary : cSecondary;
+      const col = i % 3 === 0 ? cPrimary : cSecondary;
       colors[i * 3] = col.r;
       colors[i * 3 + 1] = col.g;
       colors[i * 3 + 2] = col.b;
@@ -552,21 +790,19 @@ class MHBSceneController {
     this.particleGeo = pGeo;
 
     this.particleMat = new THREE.PointsMaterial({
-      size: this.isMobile ? 0.11 : 0.13,
+      size: this.isMobile ? 0.11 : 0.135,
       map: createCircleParticleTexture(),
       vertexColors: true,
       transparent: true,
       opacity: t.particleOpacity,
       depthWrite: false
     });
-    this.particles = new THREE.Points(pGeo, this.particleMat);
-    this.constellationGroup.add(this.particles);
+    this.constellationGroup.add(new THREE.Points(pGeo, this.particleMat));
 
-    // Sparse delicate neural-blueprint struts between nearby points
     const linePos = [];
-    const maxDist = this.isMobile ? 2.4 : 2.55;
+    const maxDist = this.isMobile ? 2.8 : 2.95;
     let segments = 0;
-    const maxSegments = this.isMobile ? 65 : 155;
+    const maxSegments = this.isMobile ? 70 : 185;
     for (let i = 0; i < count && segments < maxSegments; i++) {
       for (let j = i + 1; j < count && segments < maxSegments; j++) {
         if (this.particleCoords[i].distanceTo(this.particleCoords[j]) < maxDist) {
@@ -586,215 +822,255 @@ class MHBSceneController {
       transparent: true,
       opacity: t.constellationLineOpacity
     });
-    this.constellationLines = new THREE.LineSegments(lGeo, this.constellationLineMat);
-    this.constellationGroup.add(this.constellationLines);
+    this.constellationGroup.add(new THREE.LineSegments(lGeo, this.constellationLineMat));
   }
 
+  /**
+   * Maps real DOM scroll position piecewise onto the exact 6 3D Waypoint curve parameters
+   * so the MHB 3D Logo arrives at each chapter's 3D portal ring right as that section enters view.
+   */
   computeScrollState() {
     const scrollY = window.scrollY || window.pageYOffset || 0;
     const vh = Math.max(window.innerHeight, 1);
-    // Keep Hero strictly anchored at Chapter 0 (alpha=0) at top of page,
-    // then ramp lead-in smoothly as the user scrolls down.
-    const lead = Math.min(scrollY * 0.72, vh * 0.36);
-    const probe = scrollY + lead;
+    const maxScroll = Math.max(document.documentElement.scrollHeight - vh, 1);
 
     const anchors = CHAPTER_IDS.map((id, i) => {
+      if (i === 0) return 0;
+      if (i === CHAPTER_IDS.length - 1) return maxScroll;
       const el = document.getElementById(id);
-      if (!el) return i * vh;
-      return i === 0 ? 0 : el.offsetTop;
+      if (!el) return (i / (CHAPTER_IDS.length - 1)) * maxScroll;
+      const docTop = el.getBoundingClientRect().top + scrollY;
+      return THREE.MathUtils.clamp(docTop - vh * 0.28, 1, maxScroll - 1);
     });
 
+    // Guarantee monotonic anchor progression
+    for (let i = 1; i < anchors.length; i++) {
+      if (anchors[i] <= anchors[i - 1]) anchors[i] = anchors[i - 1] + 1;
+    }
+
+    let seg = 0;
+    for (let i = 0; i < anchors.length - 1; i++) {
+      if (scrollY >= anchors[i]) seg = i;
+    }
+    const span = Math.max(anchors[seg + 1] - anchors[seg], 1);
+    const localT = THREE.MathUtils.clamp((scrollY - anchors[seg]) / span, 0, 1);
+    const u = THREE.MathUtils.lerp(WAYPOINT_T[seg], WAYPOINT_T[seg + 1], localT);
+
+    this.targetU = THREE.MathUtils.clamp(u, 0, 1);
+    this.state.scrollProgress = Number(this.targetU.toFixed(4));
+
+    // Active chapter index
+    const probe = scrollY + Math.min(scrollY * 0.65, vh * 0.34);
     let activeIdx = 0;
     for (let i = 0; i < anchors.length; i++) {
-      if (probe >= anchors[i]) activeIdx = i;
+      const checkPos = i === 0 ? 0 : anchors[i];
+      if (probe >= checkPos) activeIdx = i;
     }
-
-    const nextIdx = Math.min(activeIdx + 1, anchors.length - 1);
-    let alpha = 0;
-    if (nextIdx > activeIdx) {
-      const span = Math.max(anchors[nextIdx] - anchors[activeIdx], 1);
-      alpha = THREE.MathUtils.clamp((probe - anchors[activeIdx]) / span, 0, 1);
-      // Smoothstep easing for architectural camera glide
-      alpha = alpha * alpha * (3 - 2 * alpha);
-    }
-
-    this.chapterWeights = { index: activeIdx, next: nextIdx, alpha };
+    if (scrollY >= maxScroll - 30) activeIdx = CHAPTER_IDS.length - 1;
 
     if (this.state.activeChapter !== activeIdx) {
       this.state.activeChapter = activeIdx;
-      window.dispatchEvent(new CustomEvent('mhb:chapter', { detail: { index: activeIdx, id: CHAPTER_IDS[activeIdx] } }));
-    }
-  }
-
-  getTargetChapterState() {
-    const { index, next, alpha } = this.chapterWeights;
-    const a = CHAPTERS[index] || CHAPTERS[0];
-    const b = CHAPTERS[next] || a;
-    const dirSign = this.state.rtl ? -1 : 1;
-
-    const offA = this.isMobile ? a.mobileCoreOffset : a.coreOffset;
-    const offB = this.isMobile ? b.mobileCoreOffset : b.coreOffset;
-
-    const scaleFactor = this.isMobile ? 0.62 : window.innerWidth < 1180 ? 0.78 : 1.0;
-
-    // On desktop Hero (Chapter 0), lock the MHB Core's horizontal position precisely
-    // over the .hero-visual column so it floats unobstructed above the portrait at all widths (1024px–1920px+, LTR & RTL).
-    let heroX = offA[0] * dirSign;
-    if (!this.isMobile && this.heroVisualNdcX !== null && this.camera) {
-      const camZ = a.camPos[2];
-      const depth = camZ - offA[2];
-      const halfH = Math.tan(THREE.MathUtils.degToRad(this.camera.fov * 0.5)) * depth;
-      const halfW = halfH * this.camera.aspect;
-      heroX = this.heroVisualNdcX * halfW;
+      window.dispatchEvent(
+        new CustomEvent('mhb:chapter', { detail: { index: activeIdx, id: CHAPTER_IDS[activeIdx] } })
+      );
     }
 
-    const xA = index === 0 && !this.isMobile ? heroX : offA[0] * dirSign;
-    const xB = next === 0 && !this.isMobile ? heroX : offB[0] * dirSign;
-
-    return {
-      camPos: new THREE.Vector3(
-        THREE.MathUtils.lerp(a.camPos[0], b.camPos[0], alpha) * dirSign,
-        THREE.MathUtils.lerp(a.camPos[1], b.camPos[1], alpha),
-        THREE.MathUtils.lerp(a.camPos[2], b.camPos[2], alpha) + (this.isMobile ? 1.15 : 0)
-      ),
-      lookAt: new THREE.Vector3(
-        THREE.MathUtils.lerp(a.lookAt[0], b.lookAt[0], alpha),
-        THREE.MathUtils.lerp(a.lookAt[1], b.lookAt[1], alpha),
-        THREE.MathUtils.lerp(a.lookAt[2], b.lookAt[2], alpha)
-      ),
-      coreOffset: new THREE.Vector3(
-        THREE.MathUtils.lerp(xA, xB, alpha),
-        THREE.MathUtils.lerp(offA[1], offB[1], alpha),
-        THREE.MathUtils.lerp(offA[2], offB[2], alpha)
-      ),
-      coreScale: THREE.MathUtils.lerp(a.coreScale, b.coreScale, alpha) * scaleFactor,
-      explode: THREE.MathUtils.lerp(a.explode, b.explode, alpha),
-      ringScale: THREE.MathUtils.lerp(a.ringScale, b.ringScale, alpha) * scaleFactor,
-      ringTiltX: THREE.MathUtils.lerp(a.ringTilt[0], b.ringTilt[0], alpha),
-      ringTiltZ: THREE.MathUtils.lerp(a.ringTilt[1], b.ringTilt[1], alpha) * dirSign,
-      spinSpeed: THREE.MathUtils.lerp(a.spinSpeed, b.spinSpeed, alpha),
-      heartScale: THREE.MathUtils.lerp(a.heartScale, b.heartScale, alpha)
-    };
+    window.dispatchEvent(
+      new CustomEvent('mhb:scroll-progress', {
+        detail: { progress: this.targetU, chapter: activeIdx }
+      })
+    );
   }
 
-  snapToCurrentChapter() {
-    const tgt = this.getTargetChapterState();
-    this.cur.camPos.copy(tgt.camPos);
-    this.cur.lookAt.copy(tgt.lookAt);
-    this.cur.coreOffset.copy(tgt.coreOffset);
-    this.cur.coreScale = tgt.coreScale;
-    this.cur.explode = tgt.explode;
-    this.cur.ringScale = tgt.ringScale;
-    this.cur.ringTiltX = tgt.ringTiltX;
-    this.cur.ringTiltZ = tgt.ringTiltZ;
-    this.cur.spinSpeed = tgt.spinSpeed;
-    this.cur.heartScale = tgt.heartScale;
+  measureHeroVisualAnchor() {
+    const hv = document.querySelector('.hero-visual');
+    if (!hv || this.isMobile) {
+      this.heroVisualNdcX = null;
+      return;
+    }
+    const r = hv.getBoundingClientRect();
+    const cx = r.left + r.width * 0.5;
+    this.heroVisualNdcX = (cx / Math.max(window.innerWidth, 1)) * 2 - 1;
+  }
+
+  snapCameraAndLogo() {
+    if (!this.scrollCurve) return;
+    const pt = this.scrollCurve.getPointAt(this.smoothU);
+    this.stageGroup.position.copy(pt);
+    const heroBlend = 1 - THREE.MathUtils.smoothstep(this.smoothU, 0.0, 0.14);
+    const camY = THREE.MathUtils.lerp(pt.y, 0.24, heroBlend);
+    const camZ = this.isMobile ? 9.7 : 8.8;
+    this.cur.camPos.set(pt.x * 0.14, camY, camZ);
+    this.cur.lookAt.set(pt.x * 0.12, camY - 0.12, pt.z - 0.2);
+    this.camera.position.copy(this.cur.camPos);
+    this.camera.lookAt(this.cur.lookAt);
   }
 
   renderFrame(dt) {
-    if (!this.renderer || !this.scene || !this.camera) return;
+    if (!this.renderer || !this.scene || !this.camera || !this.scrollCurve) return;
 
-    const damp = 1 - Math.exp(-4.8 * dt);
-    const morphDamp = 1 - Math.exp(-5.5 * dt);
-    const tgt = this.getTargetChapterState();
+    const damp = 1 - Math.exp(-5.4 * dt);
+    const morphDamp = 1 - Math.exp(-5.6 * dt);
+
+    // Smooth scroll progress along the 3D spline
+    this.smoothU += (this.targetU - this.smoothU) * damp;
+    const u = THREE.MathUtils.clamp(this.smoothU, 0, 1);
 
     // Pointer parallax damping
     this.pointer.x += (this.pointer.tx - this.pointer.x) * (1 - Math.exp(-5.0 * dt));
     this.pointer.y += (this.pointer.ty - this.pointer.y) * (1 - Math.exp(-5.0 * dt));
 
-    // Pulse decay
+    // Energy pulse decay
     this.pulseEnergy = Math.max(0, this.pulseEnergy - dt * 1.65);
     const pulseBoost = this.pulseEnergy * this.pulseEnergy;
 
-    // Smooth camera & sculpture transforms
-    this.cur.camPos.lerp(tgt.camPos, damp);
-    this.cur.lookAt.lerp(tgt.lookAt, damp);
-    this.cur.coreOffset.lerp(tgt.coreOffset, damp);
-    this.cur.coreScale += (tgt.coreScale - this.cur.coreScale) * damp;
-    this.cur.explode += (tgt.explode - this.cur.explode) * damp;
-    this.cur.ringScale += (tgt.ringScale - this.cur.ringScale) * damp;
-    this.cur.ringTiltX += (tgt.ringTiltX - this.cur.ringTiltX) * damp;
-    this.cur.ringTiltZ += (tgt.ringTiltZ - this.cur.ringTiltZ) * damp;
-    this.cur.spinSpeed += (tgt.spinSpeed - this.cur.spinSpeed) * damp;
-    this.cur.heartScale += (tgt.heartScale - this.cur.heartScale) * damp;
-
     if (this.state.motionEnabled) {
-      this.elapsed += dt * (1 + pulseBoost * 2.4);
+      this.elapsed += dt * (1 + pulseBoost * 2.2);
     }
 
-    // Apply subtle parallax to camera
-    const px = this.isMobile ? 0 : this.pointer.x * 0.42;
-    const py = this.isMobile ? 0 : this.pointer.y * 0.28;
-    this.camera.position.set(
-      this.cur.camPos.x + px,
-      this.cur.camPos.y - py,
-      this.cur.camPos.z
+    // 1. Place the Sculpted MHB Brand Logo Cube directly on the 3D Scroll Curve
+    const logoPt = this.scrollCurve.getPointAt(u);
+    const logoTan = this.scrollCurve.getTangentAt(u).normalize();
+    const bob = this.state.motionEnabled ? Math.sin(this.elapsed * 0.82) * 0.065 : 0;
+
+    this.stageGroup.position.set(logoPt.x, logoPt.y + bob, logoPt.z);
+
+    // Adaptive scale so the sculpted MHB Logo looks sculptural at every viewport & chapter
+    const baseScale = this.isMobile ? 0.56 : window.innerWidth < 1180 ? 0.72 : 0.88;
+    const contactBoost = THREE.MathUtils.smoothstep(u, 0.88, 1.0) * 0.14;
+    const s = (baseScale + contactBoost) * (1 + pulseBoost * 0.055);
+    this.stageGroup.scale.setScalar(s);
+
+    // 2. Smooth 3D Camera Flight gliding continuously along the Scroll Conduit
+    const heroBlend = 1 - THREE.MathUtils.smoothstep(u, 0.0, 0.14);
+    const contactBlend = THREE.MathUtils.smoothstep(u, 0.84, 1.0);
+    const px = this.isMobile ? 0 : this.pointer.x * 0.4;
+    const py = this.isMobile ? 0 : this.pointer.y * 0.24;
+
+    const targetCamY = THREE.MathUtils.lerp(
+      logoPt.y + 0.15 - contactBlend * 0.62,
+      0.24,
+      heroBlend
     );
+    const targetCamX = THREE.MathUtils.lerp(logoPt.x * 0.18, 0.0, heroBlend);
+    const targetCamZ = (this.isMobile ? 9.8 : 8.8) + Math.sin(u * Math.PI) * 0.65;
+
+    this.cur.camPos.lerp(new THREE.Vector3(targetCamX + px, targetCamY - py, targetCamZ), damp);
+    this.camera.position.copy(this.cur.camPos);
+
+    const aheadPt = this.scrollCurve.getPointAt(Math.min(u + 0.04, 1));
+    const targetLook = new THREE.Vector3(
+      THREE.MathUtils.lerp(aheadPt.x * 0.16, 0.0, heroBlend),
+      THREE.MathUtils.lerp(aheadPt.y - contactBlend * 0.48, 0.12, heroBlend),
+      logoPt.z - 0.15
+    );
+    this.cur.lookAt.lerp(targetLook, damp);
     this.camera.lookAt(this.cur.lookAt);
 
-    // Position the stage group
-    const bob = this.state.motionEnabled ? Math.sin(this.elapsed * 0.72) * 0.08 : 0;
-    this.stageGroup.position.set(
-      this.cur.coreOffset.x,
-      this.cur.coreOffset.y + bob,
-      this.cur.coreOffset.z
-    );
+    // 3. MHB Brand Logo Orientation:
+    // At Hero (u ≈ 0), negate horizontal perspective angle so both LTR (right) and RTL (left)
+    // present the exact balanced 45° symmetric M-H-B isometric view matching 1.png!
+    const perspCompY = -Math.atan2(logoPt.x, Math.max(targetCamZ - logoPt.z, 1)) * heroBlend;
+    const heroSpin = Math.sin(this.elapsed * 0.48) * 0.08;
+    const pathSpin = u * Math.PI * 2.25;
+    this.logoPivot.rotation.y =
+      -Math.PI / 4 + perspCompY + heroSpin * heroBlend + pathSpin * (1 - heroBlend * 0.85) + px * 0.3;
+    this.logoPivot.rotation.x = 0.56 + Math.sin(this.elapsed * 0.36 + u * 5.0) * 0.07 + py * 0.2;
+    this.logoPivot.rotation.z = logoTan.x * 0.16 * (1 - heroBlend);
 
-    // Core rotation & scale
-    const s = this.cur.coreScale * (1 + pulseBoost * 0.06);
-    this.coreGroup.scale.setScalar(s);
-    this.coreGroup.rotation.y = Math.PI / 4 + this.elapsed * this.cur.spinSpeed + px * 0.28;
-    this.coreGroup.rotation.x = 0.58 + Math.sin(this.elapsed * 0.35) * 0.12 + py * 0.22;
-
-    // Update each architectural sub-block: category morph + scroll explosion + micro-breath
+    // 4. Category Morph Animations + Sculpted Explode Transitions
     const cat = this.state.category;
-    const explodeAmt = this.cur.explode + pulseBoost * 0.22;
-    const catMorphWeight = cat === 'all' ? 0 : 1;
+    // Subtle blueprint separation near Chapter 2 (#craft, u ≈ 0.22) OR when Flutter category is selected
+    const craftProximity = Math.exp(-Math.pow((u - 0.22) / 0.09, 2));
+    const targetExplode = cat === 'flutter' ? 0.28 : craftProximity * 0.14 + pulseBoost * 0.08;
+    this.cur.explode += (targetExplode - this.cur.explode) * morphDamp;
 
-    for (let i = 0; i < this.blocks.length; i++) {
-      const b = this.blocks[i];
-      const baseTarget = catMorphWeight > 0 ? b.formations[cat] || b.homePos : b.homePos;
-      // Compute target blending base formation + scroll explosion offset
-      const radialDir = baseTarget.lengthSq() > 0.001 ? baseTarget.clone().normalize() : new THREE.Vector3(0, 1, 0);
-      const targetPos = baseTarget.clone().addScaledVector(radialDir, explodeAmt * 0.78);
-
-      if (this.state.motionEnabled) {
-        const wave = Math.sin(this.elapsed * 1.15 + b.phase) * (0.015 + explodeAmt * 0.04);
-        targetPos.y += wave;
-      }
-
-      b.curPos.lerp(targetPos, morphDamp);
-      b.mesh.position.copy(b.curPos);
-
-      // Subtle architectural twist on exploded/morphed blocks
-      const twist = explodeAmt * 0.16 + (cat === 'robotics' ? 0.35 : cat === 'systems' ? 0.785 : 0);
-      b.mesh.rotation.y += (twist - b.mesh.rotation.y) * morphDamp;
+    for (let i = 0; i < this.sculptParts.length; i++) {
+      const part = this.sculptParts[i];
+      part.obj.position.copy(part.homePos).addScaledVector(part.normal, this.cur.explode);
     }
 
-    // Center heart glow & spin
-    const hs = this.cur.heartScale * (1 + Math.sin(this.elapsed * 2.1) * 0.06 + pulseBoost * 0.25);
-    this.heartGroup.scale.setScalar(hs);
-    this.heartGroup.rotation.y = -this.elapsed * 0.85;
-    this.heartGroup.rotation.x = this.elapsed * 0.55;
+    // AI Neural Halo
+    const targetAi = cat === 'ai' ? 1.0 : 0.0;
+    this.cur.aiWeight += (targetAi - this.cur.aiWeight) * morphDamp;
+    this.aiHaloGroup.scale.setScalar(Math.max(0.001, this.cur.aiWeight));
+    this.aiHaloGroup.rotation.y = this.elapsed * 0.45;
+    this.aiHaloGroup.rotation.x = Math.sin(this.elapsed * 0.3) * 0.35;
 
-    // Orbital copper gimbal rings
-    const rs = this.cur.ringScale * (1 + pulseBoost * 0.08);
-    this.ringGroup.scale.setScalar(rs);
-    this.ringGroup.rotation.x = this.cur.ringTiltX + py * 0.18;
-    this.ringGroup.rotation.z = this.cur.ringTiltZ - px * 0.15;
+    // Systems Wireframe Cage
+    const targetSys = cat === 'systems' ? 0.56 : 0.0;
+    this.cur.sysWeight += (targetSys - this.cur.sysWeight) * morphDamp;
+    this.sysCageMat.opacity = this.cur.sysWeight;
 
-    this.ringPrimary.rotation.z = this.elapsed * 0.14;
-    this.ringSecondary.rotation.z = -this.elapsed * 0.24;
-    this.ringSecondary.rotation.y = Math.PI / 5 + Math.sin(this.elapsed * 0.28) * 0.2;
-    this.haloRing.rotation.z = this.elapsed * 0.06;
+    // Robotics Dual-Axis Kinematic Gyroscope Rings
+    const targetRobo = cat === 'robotics' ? 1.0 : 0.0;
+    this.cur.roboWeight += (targetRobo - this.cur.roboWeight) * morphDamp;
 
-    // Orbiting warm copper rim light for living metallic speculars
-    this.rimLight.position.x = Math.cos(this.elapsed * 0.4) * 5.2;
-    this.rimLight.position.y = Math.sin(this.elapsed * 0.32) * 3.2;
+    this.ringGroup.rotation.x = 0.22 + this.cur.roboWeight * 0.85 + py * 0.18;
+    this.ringGroup.rotation.y = -0.18 + Math.sin(this.elapsed * 0.28) * 0.16 + px * 0.22;
+    this.ringPrimary.rotation.z = this.elapsed * (0.14 + this.cur.roboWeight * 0.5);
+    this.ringSecondary.rotation.z = -this.elapsed * (0.24 + this.cur.roboWeight * 0.65);
+    this.ringSecondary.rotation.x = Math.PI / 3.2 + this.cur.roboWeight * (Math.PI / 4);
 
-    // Subtle deep parallax drift on spatial constellation
-    this.constellationGroup.rotation.y = this.elapsed * 0.018 + px * 0.06;
-    this.constellationGroup.rotation.x = -py * 0.04;
+    // 5. Progressive Illuminated Copper Tube (setDrawRange synced live to scroll!)
+    if (this.activeTubeGeo && this.activeTubeTotalIndices > 0) {
+      const visibleFrac = THREE.MathUtils.clamp(u + 0.018, 0.018, 1.0);
+      const count = Math.floor((this.activeTubeTotalIndices * visibleFrac) / 3) * 3;
+      this.activeTubeGeo.setDrawRange(0, count);
+    }
+
+    // 6. Illuminate & Pulse 6 Waypoint Portal Rings as MHB Logo glides through them
+    const themeDef = THEMES[this.state.theme];
+    const baseC = new THREE.Color(themeDef.waypointBaseColor);
+    const activeC = new THREE.Color(themeDef.waypointActiveColor);
+
+    for (let i = 0; i < this.waypoints.length; i++) {
+      const wp = this.waypoints[i];
+      // Keep Hero Waypoint Ring 0 completely clear at rest (u < 0.08) so no ring grazes behind the B cutouts
+      if (wp.index === 0) {
+        const heroRingReveal = THREE.MathUtils.smoothstep(u, 0.08, 0.18);
+        wp.group.visible = heroRingReveal > 0.01;
+        wp.mat.opacity = heroRingReveal * 0.45;
+        continue;
+      }
+
+      const dist = Math.abs(u - wp.t);
+      const proximity = Math.exp(-Math.pow(dist / 0.085, 2));
+      const passed = u >= wp.t - 0.02 ? 1 : 0;
+
+      const ringScale = 0.92 + proximity * 0.36;
+      wp.group.scale.setScalar(ringScale);
+      wp.group.children[0].rotation.z = this.elapsed * (0.25 + proximity * 0.8) * (i % 2 === 0 ? 1 : -1);
+
+      const mix = Math.max(proximity, passed * 0.55);
+      wp.mat.color.copy(baseC).lerp(activeC, mix);
+      wp.mat.emissive.copy(baseC).lerp(activeC, mix);
+      wp.mat.emissiveIntensity = 0.2 + proximity * 1.15;
+      wp.mat.opacity = 0.34 + proximity * 0.58;
+    }
+
+    // 7. Stream 4 Luminous Copper Sparks along the active path
+    for (let i = 0; i < this.sparks.length; i++) {
+      const sp = this.sparks[i];
+      const spanU = Math.max(u, 0.12);
+      const st = ((this.elapsed * 0.09 + sp.phase) % 1.0) * spanU;
+      const sPt = this.scrollCurve.getPointAt(THREE.MathUtils.clamp(st, 0, 1));
+      sp.mesh.position.copy(sPt);
+      sp.mesh.rotation.y = this.elapsed * 2.2 + i;
+      sp.mesh.rotation.x = this.elapsed * 1.5;
+    }
+
+    // 8. Orbiting Rim Light tracks the camera corridor
+    this.rimLight.position.set(
+      Math.cos(this.elapsed * 0.42) * 5.4,
+      this.camera.position.y + Math.sin(this.elapsed * 0.34) * 2.6,
+      5.2
+    );
+    this.fillLight.position.y = this.camera.position.y - 2.8;
+
+    // Gentle parallax drift on constellation
+    this.constellationGroup.position.x = px * 0.35;
+    this.constellationGroup.rotation.y = this.elapsed * 0.012;
 
     this.renderer.render(this.scene, this.camera);
   }
@@ -823,13 +1099,13 @@ class MHBSceneController {
     let resizeTimer = null;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => this.handleResize(), 80);
+      resizeTimer = setTimeout(() => this.handleResize(), 85);
     }, { passive: true });
 
     window.addEventListener('scroll', () => {
       this.computeScrollState();
       if (!this.state.motionEnabled && this.state.webgl) {
-        this.snapToCurrentChapter();
+        this.smoothU = this.targetU;
         this.renderFrame(0.016);
       }
     }, { passive: true });
@@ -841,21 +1117,8 @@ class MHBSceneController {
     }, { passive: true });
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        this.lastTime = performance.now();
-      }
+      if (!document.hidden) this.lastTime = performance.now();
     });
-  }
-
-  measureHeroVisualAnchor() {
-    const hv = document.querySelector('.hero-visual');
-    if (!hv || this.isMobile) {
-      this.heroVisualNdcX = null;
-      return;
-    }
-    const r = hv.getBoundingClientRect();
-    const cx = r.left + r.width * 0.5;
-    this.heroVisualNdcX = (cx / Math.max(window.innerWidth, 1)) * 2 - 1;
   }
 
   handleResize() {
@@ -868,9 +1131,11 @@ class MHBSceneController {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
     this.measureHeroVisualAnchor();
+    this.rebuildScrollPath();
     this.computeScrollState();
     if (!this.state.motionEnabled) {
-      this.snapToCurrentChapter();
+      this.smoothU = this.targetU;
+      this.snapCameraAndLogo();
       this.renderFrame(0.016);
     }
   }
@@ -896,13 +1161,19 @@ class MHBSceneController {
     this.fillLight.color.setHex(t.fillColor);
     this.fillLight.intensity = t.fillIntensity;
 
-    this.navyMat.color.setHex(t.navyBlockColor);
-    this.navyMat.emissive.setHex(t.navyBlockEmissive);
-    this.navyMat.roughness = t.navyBlockRoughness;
-    this.navyMat.metalness = t.navyBlockMetalness;
+    this.navyMat.color.setHex(t.navyColor);
+    this.navyMat.emissive.setHex(t.navyEmissive);
+    this.navyMat.roughness = t.navyRoughness;
+    this.navyMat.metalness = t.navyMetalness;
 
-    this.copperMat.color.setHex(t.copperBlockColor);
-    this.copperMat.emissive.setHex(t.copperBlockEmissive);
+    this.copperMat.color.setHex(t.copperColor);
+    this.copperMat.emissive.setHex(t.copperEmissive);
+    this.copperMat.roughness = t.copperRoughness;
+    this.copperMat.metalness = t.copperMetalness;
+
+    this.coreMat.color.setHex(t.coreColor);
+    this.coreMat.emissive.setHex(t.coreEmissive);
+    this.coreMat.emissiveIntensity = t.coreEmissiveIntensity;
 
     this.edgeMat.color.setHex(t.edgeColor);
     this.edgeMat.opacity = t.edgeOpacity;
@@ -911,18 +1182,29 @@ class MHBSceneController {
     this.ringPrimaryMat.emissive.setHex(t.ringPrimaryEmissive);
     this.tickMat.color.setHex(t.edgeColor);
     this.ringSecondaryMat.color.setHex(t.ringSecondaryColor);
-    this.haloMat.color.setHex(t.haloColor);
-    this.haloMat.opacity = t.haloOpacity;
+    this.aiLineMat.color.setHex(t.copperColor);
+    this.sysCageMat.color.setHex(t.edgeColor);
 
-    this.heartMat.color.setHex(t.heartColor);
-    this.heartMat.emissive.setHex(t.heartEmissive);
-    this.heartWireMat.color.setHex(t.ringSecondaryColor);
+    if (this.guideTubeMat) {
+      this.guideTubeMat.color.setHex(t.guideTubeColor);
+      this.guideTubeMat.opacity = t.guideTubeOpacity;
+    }
+    if (this.activeTubeMat) {
+      this.activeTubeMat.color.setHex(t.activeTubeColor);
+      this.activeTubeMat.emissive.setHex(t.activeTubeEmissive);
+    }
+    if (this.filamentMat) {
+      this.filamentMat.color.setHex(t.filamentColor);
+      this.filamentMat.opacity = t.filamentOpacity;
+    }
+    if (this.sparkMat) {
+      this.sparkMat.color.setHex(t.waypointActiveColor);
+    }
 
     this.particleMat.opacity = t.particleOpacity;
     this.constellationLineMat.color.setHex(t.constellationLineColor);
     this.constellationLineMat.opacity = t.constellationLineOpacity;
 
-    // Recolor particle attribute buffer for crisp contrast in Light vs Dark mode
     const colAttr = this.particleGeo.getAttribute('color');
     const cPrimary = new THREE.Color(t.particlePrimary);
     const cSecondary = new THREE.Color(t.particleSecondary);
@@ -938,13 +1220,15 @@ class MHBSceneController {
 
   setRTL(isRTL) {
     this.state.rtl = Boolean(isRTL);
-    requestAnimationFrame(() => this.measureHeroVisualAnchor());
-    this.pulseTransition();
-    if (!this.state.motionEnabled && this.state.webgl) {
+    requestAnimationFrame(() => {
       this.measureHeroVisualAnchor();
-      this.snapToCurrentChapter();
-      this.renderFrame(0.016);
-    }
+      this.rebuildScrollPath();
+      if (!this.state.motionEnabled && this.state.webgl) {
+        this.snapCameraAndLogo();
+        this.renderFrame(0.016);
+      }
+    });
+    this.pulseTransition();
   }
 
   setCategory(cat) {
@@ -952,7 +1236,6 @@ class MHBSceneController {
     this.state.category = valid.includes(cat) ? cat : 'all';
     this.pulseTransition();
     if (!this.state.motionEnabled && this.state.webgl) {
-      // Advance a few frames so static morph reflects selected category
       for (let i = 0; i < 16; i++) this.renderFrame(0.04);
     }
   }
