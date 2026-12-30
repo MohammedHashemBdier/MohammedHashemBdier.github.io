@@ -1,0 +1,43 @@
+# Mohammed Hashem Bdier (محمد هاشم بدير)
+
+> Official Engineering & AI Portfolio of Mohammed Hashem Bdier (محمد هاشم بدير / MHB) — Software & AI Engineer based in Damascus, Syria.
+
+- Website (English): https://mohammedhashembdier.github.io/
+- Website (Arabic / العربية): https://mohammedhashembdier.github.io/ar/
+- GitHub: https://github.com/MohammedHashemBdier
+- LinkedIn: https://www.linkedin.com/in/mohammed-hashem-bdier/
+- Email: mohammed.hashem.bdier@gmail.com
+- CV (PDF): https://mohammedhashembdier.github.io/assets/Mohammed_Hashem_Bdier_CV.pdf
+
+## Summary
+Software & AI Engineer specializing in Flutter cross-platform production apps (15,000+ active subscribers, 99.5%+ crash-free sessions), Applied AI & Arabic NLP, Classical & Deep Computer Vision, ROS 2 Autonomous Robotics, 3D Graphics (OpenGL 3.3 / Three.js), and Clean Architecture.
+
+"A designer who sees through code... A developer who paints with logic!"
+
+## Dual Education
+- **B.S. in Computer Science (WASC / WSCUC Regionally Accredited)** — University of the People, California, USA (Graduated Jun 2026, GPA 3.47/4.00, 126 Credits, Full Academic Scholarship). Undergraduate Certificates in Data Science and Network & Application Security.
+- **B.Eng. in Informatics Engineering — Artificial Intelligence & Natural Language Processing (NLP)** — Damascus University, Faculty of Information Technology Engineering (2021–Present, Senior).
+
+## Core Experience
+- **Application Software Developer (Flutter)** — Hyper Technology (Nov 2024 – Sep 2025): Built Hyper Cash & Hyper Net apps serving 15,000+ subscribers.
+- **Mobile Application Developer (Flutter)** — Freelance (Jan 2022 – Present).
+- **Technical Support & Network Operations Specialist** — Hypernet ISP (Sep 2022 – Sep 2025).
+- **UI/UX & Product Designer** — Freelance (2018 – Present): 25+ design systems and interactive prototypes.
+
+## Selected Engineering Projects (16 Featured)
+1. Arabic Medical Question Classification — 22-Model Multi-Family Clinical NLP Ensemble (0.88527 Macro F1): https://github.com/MohammedHashemBdier/arabic-medical-question-classification
+2. Al-Fateh Management System — 4-Platform Enterprise Flutter Suite (71/71 tests): https://github.com/MohammedHashemBdier/Al_Fateh_Management
+3. PressForge Studio — Offline-First Desktop & CLI Prepress & VDP Suite (PySide6 / Python): https://github.com/MohammedHashemBdier/BookletMaker
+4. Real-Time AR Word Search Solver — Zero-ML 31–41 FPS Classical CV Engine (Python / OpenCV / Pure NumPy): https://github.com/MohammedHashemBdier/real-time-ar-word-search-solver
+5. Cooperative Dual-Robot Cube Sorting System (KUKA youBot, Webots & ROS 2 Jazzy): https://github.com/MohammedHashemBdier/robotics-youbot-ros2-project
+6. Hyper Cash & Hyper Net ISP — Commercial Production Flutter Apps (15,000+ active users)
+7. Green Mind — AI Plant Disease Diagnosis Microservice (TensorFlow/Keras 96.2%, FastAPI <200ms): https://github.com/MohammedHashemBdier/Green-Mind-AI-Service
+8. bdier-mini-nn — Pure NumPy Neural Network Library from Scratch (97.4% MNIST): https://github.com/MohammedHashemBdier/bdier-mini-nn
+9. Bookly App — Flutter Clean Architecture & Hive Offline Caching Reference: https://github.com/MohammedHashemBdier/Bookly-App-Clean-Architecture
+10. Kafaa — 4-Platform Enterprise KPI & Incentive Suite: https://github.com/MohammedHashemBdier/Kafaa
+11. SQLCompiler — Custom SQL Lexer, Parser & AST Compiler in Java: https://github.com/MohammedHashemBdier/SQLCompiler
+12. Pattern Doctor — Bilingual GoF Design Pattern Expert System (Experta / Rete): https://github.com/MohammedHashemBdier/Pattern-Doctor
+13. PixelLab — Digital Image Processing Studio (C# .NET): https://github.com/MohammedHashemBdier/PixelLab
+14. 3D OpenGL Car Showroom — C++ / OpenGL 3.3 Core / Custom GLSL Shaders: https://github.com/MohammedHashemBdier/3D-OpenGL-Car-Showroom
+15. Scientific Calculations — Three.js & WebGL 3D Physics Engine (60fps): https://github.com/MohammedHashemBdier/Scientific-Calculations
+16. The Chroma Escape — AI Search Pathfinding Visualizer (A*, BFS, DFS / Pygame): https://github.com/MohammedHashemBdier/The-Chroma-Escape

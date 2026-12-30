@@ -1,0 +1,21 @@
+{
+  "name": "Mohammed Hashem Bdier | محمد هاشم بدير — Software & AI Engineer",
+  "short_name": "MHB Portfolio",
+  "description": "Official portfolio of Mohammed Hashem Bdier (محمد هاشم بدير), Software & AI Engineer specializing in Flutter, Applied AI, Arabic NLP, Computer Vision, ROS 2 Robotics, and 3D Systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#00101C",
+  "theme_color": "#D28B5C",
+  "icons": [
+    {
+      "src": "./assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
