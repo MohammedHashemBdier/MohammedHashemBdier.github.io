@@ -10,7 +10,7 @@ const UI_TEXT = {
     heroTitle: 'Mohammed Hashem <span class="accent">Bdier</span>',
     heroSubtitle: 'Software &amp; AI Engineer specializing in <strong>Flutter</strong> (15k+ users), <strong>Computer Vision</strong>, <strong>Applied AI &amp; NLP</strong>, <strong>ROS 2 Robotics</strong>, and <strong>Clean Architecture</strong>.',
     heroQuote: '"A designer who sees through code... A developer who paints with logic!"',
-    ctaProjects: "Explore 15 Projects",
+    ctaProjects: "Explore 16 Projects",
     ctaCV: "Download CV (PDF)",
     metricUsers: "Production App Users (99.5% Crash-Free)",
     metricGPA: "WASC-Accredited B.S. CS (Full Scholarship)",
@@ -18,7 +18,7 @@ const UI_TEXT = {
     metricAI: "Informatics Engineering • Damascus Univ.",
     projectsEyebrow: "PORTFOLIO SHOWCASE",
     projectsTitle: "Featured Engineering Projects",
-    filterAll: "All (15)",
+    filterAll: "All (16)",
     filterFlutter: "Flutter & Mobile",
     filterAI: "AI & Vision",
     filterRobotics: "Robotics",
@@ -48,7 +48,7 @@ const UI_TEXT = {
     heroTitle: 'محمد هاشم <span class="accent">بدير</span>',
     heroSubtitle: 'مهندس برمجيات وذكاء اصطناعي مختص في <strong>Flutter</strong> (+15 ألف مستخدم)، <strong>الرؤية الحاسوبية</strong>، <strong>الذكاء الاصطناعي و NLP</strong>، <strong>روبوتات ROS 2</strong>، و<strong>Clean Architecture</strong>.',
     heroQuote: '"مصمم يرى من خلال الكود... ومطوّر يرسم بالمنطق!"',
-    ctaProjects: "استعرض 15 مشروعاً",
+    ctaProjects: "استعرض 16 مشروعاً",
     ctaCV: "تحميل السيرة الذاتية (PDF)",
     metricUsers: "مستخدم لتطبيقات إنتاجية (99.5% استقرار)",
     metricGPA: "بكالوريوس CS معتمد من WASC (منحة كاملة)",
@@ -56,7 +56,7 @@ const UI_TEXT = {
     metricAI: "هندسة الذكاء الصنعي و NLP • جامعة دمشق",
     projectsEyebrow: "معرض الأعمال الهندسية",
     projectsTitle: "أبرز المشاريع التقنية",
-    filterAll: "الكل (15)",
+    filterAll: "الكل (16)",
     filterFlutter: "Flutter وموبايل",
     filterAI: "ذكاء اصطناعي ورؤية",
     filterRobotics: "روبوتية",
@@ -78,6 +78,32 @@ const UI_TEXT = {
 };
 
 const PROJECTS = [
+  {
+    id: "arabic-medical-nlp",
+    category: "ai",
+    catLabel: { en: "Arabic Clinical NLP • PyTorch", ar: "معالجة لغات طبية • PyTorch" },
+    date: "Dec 2026",
+    thumb: "./assets/thumbs/thumb_arabic_nlp.png",
+    url: "https://github.com/MohammedHashemBdier/arabic-medical-question-classification",
+    title: { en: "Arabic Medical Question Classification", ar: "تصنيف الأسئلة الطبية العربية (NLP Ensemble)" },
+    summary: {
+      en: "22-model 3-family Arabic Clinical NLP ensemble on 72,669 Altibbi Q&As (10 specialties), achieving 0.88527 Kaggle LB Macro F1 & 89.68% Val Accuracy with strict zero-leakage.",
+      ar: "منظومة NLP طبية عربية تدمج +22 نموذجاً عبر 3 عائلات على 72,669 سؤالاً طبياً (10 اختصاصات)، حققت 0.88527 Macro F1 على Kaggle ودقة تحقق 89.68% دون أي تسرب بيانات."
+    },
+    highlights: {
+      en: [
+        "3-Family Diversity: TF-IDF/NB-SVM + custom WideDeepHybridSparseNet v2 (0.8564 Macro F1, beating mDeBERTa-v3) + Domain-Adaptive Arabic BERTs (AraBERTv02-Large, ARBERTv2, MARBERTv2, CAMeLBERT-Mix).",
+        "Arabic Tokenizer [UNK] Forensics & DAPT-MLM on 58,101 medical questions (lifting blood-pressure '/' accuracy from 91.08% to 91.69%).",
+        "WLP4 + [CLS]+Mean+Attention Fusion + LLRD 0.92 + OOF-GeoMean blending (98.4% win rate across 1,000 bootstrap splits) & zero-leakage ethics."
+      ],
+      ar: [
+        "دمج 3 عائلات مختلفة (+22 نموذجاً): نماذج خطية (TF-IDF/NB-SVM) + شبكة عصبية هجينة مصممة خصيصاً تفوّقت على mDeBERTa-v3 + محوّلات عربية متكيفة طبياً.",
+        "تشخيص رموز [UNK] وتدريب DAPT-MLM على 58,101 سؤال طبي، مما رفع دقة أسئلة الضغط من 91.08% إلى 91.69%.",
+        "دمج إحصائي موثّق (نسبة تفوّق 98.4% في 1,000 اختبار Bootstrap) مع التزام تام بالنزاهة العلمية واستبعاد تسرب الـ ID."
+      ]
+    },
+    tags: ["PyTorch", "Arabic NLP", "Transformers", "DAPT-MLM", "0.88527 F1"]
+  },
   {
     id: "alfateh",
     category: "flutter",
